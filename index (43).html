@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Відмінювання іменників</title>
+<meta name="claude:search" content="Різдвяний інтерактивний тренажер з української мови для 6 класу: відмінки, чотири відміни іменників, імена по батькові. Шість станцій з теорією, тестами, сортуванням слів, вписуванням форм і грою на час. Святий Миколай дарує подарунки за успішно виконані завдання, які збираються в мішок. Яскраве зимове оформлення зі сніжинками, ялинкою та ілюстраціями.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: святковий, теплий, дитячий, але граматично точний.
+   IDEA: різдвяна мандрівка-гірлянда з 6 станцій; Святий Миколай роздає подарунки.
+   PICTURE: нічна зимова сцена з ялинкою, хатками й Миколаєм; намальовані подарунки.
+   COLOUR+TYPE: ялинково-зелене тло, червоний, золото, сніжно-біле; Lobster + Nunito.
+   LAYOUT: сцена → карта станцій → станція (теорія, потім вправи) → мішок подарунків. */
+:root{color-scheme:light dark;--bg:light-dark(#0f4a37,#06170f);--card:light-dark(#fff,#0f271e);--ink:light-dark(#1f1b16,#f3efe6);--muted:light-dark(#5d584f,#b6c3bb);--line:light-dark(#ebe3d4,#264a3c);--soft:light-dark(#fff5df,#173a2d);--red:light-dark(#c8102e,#ff5d70);--gold:#f5b82e;--green:light-dark(#1d7a4b,#62d59c);--okbg:light-dark(#e3f6ea,#123f2b);--badbg:light-dark(#fde4e6,#4a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lobster,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:800;color:var(--muted)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- Спільні малюнки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="nick" viewBox="0 0 240 300">
+ <path d="M200 296V72a22 22 0 1 0-22-22" fill="none" stroke="#e7a91c" stroke-width="8" stroke-linecap="round"/>
+ <path d="M18 252Q6 196 46 176q38 0 42 74-30 22-70 2z" fill="#8a5a2b"/><path d="M40 178q8-12 18 0" fill="none" stroke="#5e3a17" stroke-width="5"/>
+ <rect x="24" y="150" width="26" height="26" rx="3" fill="#2f9e5b"/><rect x="34" y="150" width="6" height="26" fill="#f5b82e"/>
+ <rect x="50" y="158" width="22" height="20" rx="3" fill="#3a7bd5"/><rect x="58" y="158" width="5" height="20" fill="#fff"/>
+ <path d="M58 300 84 150q36-22 72 0l26 150z" fill="#c8102e"/><path d="M58 300 84 150q6-4 12-6L80 300z" fill="#9e0c23"/>
+ <rect x="111" y="150" width="18" height="150" fill="#f5b82e"/>
+ <path d="M76 182q44-34 88 0l-8 22q-36-26-72 0z" fill="#fbf6ea"/>
+ <path d="M114 186h12M120 180v14" stroke="#c8102e" stroke-width="4"/>
+ <circle cx="196" cy="196" r="11" fill="#f2c39f"/>
+ <circle cx="120" cy="100" r="30" fill="#f6caa8"/>
+ <circle cx="108" cy="98" r="3" fill="#2b1d12"/><circle cx="132" cy="98" r="3" fill="#2b1d12"/>
+ <circle cx="102" cy="108" r="5" fill="#f19c94" opacity=".7"/><circle cx="138" cy="108" r="5" fill="#f19c94" opacity=".7"/>
+ <path d="M86 102q-4 66 34 80 38-14 34-80-10 24-34 22-24 2-34-22z" fill="#fff"/>
+ <ellipse cx="110" cy="114" rx="12" ry="6" fill="#fff"/><ellipse cx="130" cy="114" rx="12" ry="6" fill="#fff"/><circle cx="120" cy="108" r="5" fill="#eba98a"/>
+ <path d="M92 80V42q14-24 28-36 14 12 28 36v38z" fill="#c8102e"/><rect x="90" y="70" width="60" height="12" rx="3" fill="#f5b82e"/><rect x="116" y="14" width="8" height="58" fill="#f5b82e"/>
+ <path d="M110 40h20M120 30v22" stroke="#fff" stroke-width="5"/>
+</symbol>
+<symbol id="g0" viewBox="0 0 100 100"><rect x="16" y="42" width="68" height="50" rx="4" fill="#d7263d"/><rect x="10" y="30" width="80" height="16" rx="4" fill="#b01a2f"/><rect x="45" y="30" width="10" height="62" fill="#f5b82e"/><ellipse cx="38" cy="24" rx="14" ry="8" fill="#f5b82e" transform="rotate(-20 38 24)"/><ellipse cx="62" cy="24" rx="14" ry="8" fill="#f5b82e" transform="rotate(20 62 24)"/></symbol>
+<symbol id="g1" viewBox="0 0 100 100"><rect x="16" y="42" width="68" height="50" rx="4" fill="#1f8a50"/><rect x="10" y="30" width="80" height="16" rx="4" fill="#176b3e"/><rect x="45" y="30" width="10" height="62" fill="#fff"/><rect x="16" y="62" width="68" height="8" fill="#fff"/><ellipse cx="38" cy="24" rx="14" ry="8" fill="#d7263d" transform="rotate(-20 38 24)"/><ellipse cx="62" cy="24" rx="14" ry="8" fill="#d7263d" transform="rotate(20 62 24)"/></symbol>
+<symbol id="g2" viewBox="0 0 100 100"><path d="M50 4v14" stroke="#c9a14a" stroke-width="3"/><rect x="40" y="16" width="20" height="12" rx="3" fill="#f5b82e"/><circle cx="50" cy="60" r="34" fill="#d7263d"/><path d="M18 56q32 14 64 0" stroke="#f5b82e" stroke-width="6" fill="none"/><ellipse cx="38" cy="44" rx="8" ry="12" fill="#fff" opacity=".5"/></symbol>
+<symbol id="g3" viewBox="0 0 100 100"><path d="M62 94V36a16 16 0 0 0-32 0" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M62 94V36a16 16 0 0 0-32 0" fill="none" stroke="#d7263d" stroke-width="15" stroke-dasharray="8 9"/></symbol>
+<symbol id="g4" viewBox="0 0 100 100"><path d="M50 6a15 15 0 0 1 0 30 18 18 0 0 1 4 4l26-6q8 0 6 9l-24 10 4 30 12 4q4 8-4 9H62L50 74 38 96H22q-8-1-4-9l12-4 4-30L10 43q-2-9 6-9l26 6a18 18 0 0 1 4-4 15 15 0 0 1 4-30z" fill="#b8733a"/><circle cx="44" cy="20" r="2.5" fill="#fff"/><circle cx="56" cy="20" r="2.5" fill="#fff"/><path d="M44 27q6 5 12 0" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="50" cy="50" r="4" fill="#d7263d"/><circle cx="50" cy="62" r="4" fill="#1f8a50"/></symbol>
+<symbol id="g5" viewBox="0 0 100 100"><path d="M50 4l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 37l32-3z" fill="#f5b82e" stroke="#d99a14" stroke-width="3"/><path d="M50 22l6 16" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round"/></symbol>
+<symbol id="g6" viewBox="0 0 100 100"><path d="M30 76V40q0-28 26-28t24 26v38z" fill="#2d6fd6"/><path d="M30 52q-18-4-16 12t16 8" fill="#2d6fd6"/><rect x="26" y="72" width="58" height="20" rx="8" fill="#fff"/><path d="M42 36h6M56 30h6M48 48h6M62 46h6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="g7" viewBox="0 0 100 100"><path d="M50 14q28 0 28 40l8 22H14l8-22q0-40 28-40z" fill="#f5b82e"/><rect x="12" y="74" width="76" height="8" rx="4" fill="#d99a14"/><circle cx="50" cy="88" r="8" fill="#d99a14"/><ellipse cx="38" cy="10" rx="13" ry="7" fill="#d7263d"/><ellipse cx="62" cy="10" rx="13" ry="7" fill="#d7263d"/></symbol>
+<symbol id="g8" viewBox="0 0 100 100"><path d="M34 6h34v50q0 14-12 22L38 92q-14 6-22-4t2-22l16-12z" fill="#d7263d"/><rect x="30" y="4" width="42" height="18" rx="6" fill="#fff"/><path d="M38 40h22M38 52h20" stroke="#fff" stroke-width="5"/></symbol>
+<symbol id="tree" viewBox="0 0 100 120"><rect x="44" y="96" width="12" height="20" fill="#7a4a22"/><path d="M50 10 18 54h14L12 82h18L6 102h88L70 82h18L68 54h14z" fill="#1f8a50"/><circle cx="40" cy="58" r="5" fill="#d7263d"/><circle cx="62" cy="72" r="5" fill="#f5b82e"/><circle cx="34" cy="88" r="5" fill="#2d6fd6"/><circle cx="66" cy="94" r="5" fill="#d7263d"/><circle cx="52" cy="40" r="4" fill="#f5b82e"/><path d="M50 0l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#f5b82e"/></symbol>
+<symbol id="snowman" viewBox="0 0 100 120"><circle cx="50" cy="88" r="28" fill="#fff" stroke="#cfe0ee" stroke-width="2"/><circle cx="50" cy="44" r="20" fill="#fff" stroke="#cfe0ee" stroke-width="2"/><rect x="34" y="14" width="32" height="10" fill="#222"/><rect x="40" y="0" width="20" height="18" fill="#222"/><circle cx="43" cy="40" r="2.5" fill="#222"/><circle cx="57" cy="40" r="2.5" fill="#222"/><path d="M50 46l14 4-14 2z" fill="#f08a24"/><path d="M30 62h40" stroke="#d7263d" stroke-width="8" stroke-linecap="round"/><path d="M58 62l6 16" stroke="#d7263d" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="80" r="3" fill="#222"/><circle cx="50" cy="94" r="3" fill="#222"/></symbol>
+<symbol id="candle" viewBox="0 0 100 120"><path d="M50 4q14 16 0 32-14-16 0-32z" fill="#f5b82e"/><path d="M50 14q6 8 0 18-6-10 0-18z" fill="#fff6c8"/><rect x="34" y="38" width="32" height="70" rx="4" fill="#d7263d"/><path d="M34 52h32" stroke="#fff" stroke-width="4" opacity=".5"/><path d="M14 108q36-14 72 0v8H14z" fill="#1f8a50"/><circle cx="24" cy="106" r="5" fill="#f5b82e"/><circle cx="76" cy="106" r="5" fill="#f5b82e"/></symbol>
+<symbol id="lamb" viewBox="0 0 100 120"><g fill="#fff" stroke="#d9d2c4" stroke-width="2"><circle cx="34" cy="62" r="14"/><circle cx="50" cy="54" r="15"/><circle cx="66" cy="62" r="14"/><circle cx="42" cy="76" r="14"/><circle cx="60" cy="76" r="14"/></g><rect x="36" y="84" width="7" height="22" rx="3" fill="#4a3b2f"/><rect x="58" y="84" width="7" height="22" rx="3" fill="#4a3b2f"/><ellipse cx="78" cy="50" rx="13" ry="11" fill="#4a3b2f"/><ellipse cx="70" cy="44" rx="8" ry="4" fill="#4a3b2f" transform="rotate(-30 70 44)"/><circle cx="82" cy="47" r="2.5" fill="#fff"/><path d="M60 36q8-6 16 0" stroke="#d7263d" stroke-width="4" fill="none"/><circle cx="68" cy="40" r="4" fill="#f5b82e"/></symbol>
+<symbol id="bells" viewBox="0 0 100 120"><g transform="rotate(-14 34 60)"><path d="M34 30q20 0 20 30l6 18H8l6-18q0-30 20-30z" fill="#f5b82e"/><circle cx="34" cy="84" r="6" fill="#d99a14"/></g><g transform="rotate(14 66 60)"><path d="M66 30q20 0 20 30l6 18H40l6-18q0-30 20-30z" fill="#f5b82e"/><circle cx="66" cy="84" r="6" fill="#d99a14"/></g><path d="M36 22q14 10 28 0" stroke="#1f8a50" stroke-width="6" fill="none"/><ellipse cx="38" cy="16" rx="12" ry="7" fill="#d7263d"/><ellipse cx="62" cy="16" rx="12" ry="7" fill="#d7263d"/><circle cx="50" cy="18" r="6" fill="#b01a2f"/></symbol>
+</defs></svg>
+
+<style>
+.hero{position:relative;padding:clamp(20px,4vw,48px) 0 clamp(26px,4vw,40px);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,66px);color:#fff;text-shadow:0 3px 0 #9e0c23}
+.kick{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;margin-bottom:12px;font-size:15px}
+.hero p{color:#e9f3ec;max-width:34em}
+.scene{border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);aspect-ratio:520/380;background:#123a5a}
+.scene svg{display:block;width:100%;height:100%}
+.howto{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.howto li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 12px}
+.howto svg{width:34px;height:34px;flex:none}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <span class="kick">Різдвяний тренажер · 6 клас</span>
+   <h1>Відмінювання іменників</h1>
+   <p>Вирушай у зимову мандрівку шістьма станціями: від відмінків і відмін — до хитрих закінчень кожної відміни. На кожній станції спершу прочитай правило, а потім тренуйся.</p>
+   <ul class="howto">
+    <li><svg><use href="#g0"/></svg><span>Виконай вправу щонайменше на 70% з першої спроби — і Святий Миколай подарує тобі подарунок.</span></li>
+    <li><svg><use href="#g5"/></svg><span>Пройди всі вправи станції — вона засяє золотою зіркою.</span></li>
+   </ul>
+  </div>
+  <div class="scene">
+   <svg viewBox="0 0 520 380" role="img" aria-label="Зимова ніч: ялинка, хатки й Святий Миколай з мішком подарунків">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2b4a"/><stop offset="1" stop-color="#2a5f86"/></linearGradient></defs>
+    <rect width="520" height="380" fill="url(#sky)"/>
+    <circle cx="430" cy="66" r="34" fill="#fff6d6"/><circle cx="444" cy="58" r="30" fill="#163a5e"/>
+    <g fill="#fff">
+     <circle cx="40" cy="40" r="2"/><circle cx="120" cy="80" r="1.6"/><circle cx="200" cy="30" r="2.2"/><circle cx="290" cy="70" r="1.6"/><circle cx="350" cy="26" r="2"/><circle cx="80" cy="130" r="1.4"/><circle cx="250" cy="120" r="1.4"/><circle cx="480" cy="140" r="1.8"/><circle cx="380" cy="110" r="1.4"/><circle cx="160" cy="150" r="1.4"/>
+    </g>
+    <path d="M300 30l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#f5b82e"/>
+    <path d="M0 250q130-60 260-20t260-30v180H0z" fill="#dbe9f4"/>
+    <g transform="translate(26 196)"><rect y="30" width="80" height="56" fill="#8a4b2a"/><path d="M-8 34 40 0l48 34z" fill="#fff"/><rect x="14" y="46" width="20" height="18" fill="#ffd36b"/><rect x="46" y="46" width="20" height="18" fill="#ffd36b"/><path d="M24 46v18M14 55h20M56 46v18M46 55h20" stroke="#8a4b2a" stroke-width="2"/></g>
+    <g transform="translate(118 214)"><rect y="24" width="60" height="44" fill="#b0482f"/><path d="M-6 28 30 0l36 28z" fill="#fff"/><rect x="20" y="36" width="20" height="16" fill="#ffd36b"/></g>
+    <path d="M0 300q150-40 300-10t220-20v110H0z" fill="#fff"/>
+    <use href="#tree" x="200" y="100" width="150" height="190"/>
+    <use href="#g0" x="214" y="258" width="44" height="44"/><use href="#g1" x="262" y="266" width="38" height="38"/><use href="#g2" x="300" y="268" width="32" height="32"/>
+    <use href="#nick" x="350" y="130" width="160" height="210"/>
+    <use href="#snowman" x="40" y="270" width="70" height="90"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+.map{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:10px 0;border-block:2px dashed rgba(245,184,46,.5)}
+.stops{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px}
+.stop{flex:1 0 176px;scroll-snap-align:start;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:18px;padding:8px 12px;color:#fff;text-decoration:none;min-height:56px}
+.stop svg{width:32px;height:38px;flex:none}
+.stop b{display:block;font-size:14px;line-height:1.2}.stop small{color:#cfe5d8;font-size:13px}
+.stop[aria-current=true]{background:var(--red);border-color:var(--gold)}
+.stop .star{width:18px;height:18px;flex:none;margin-left:auto;opacity:.25}.stop.done .star{opacity:1}
+.bagbtn{flex:0 0 auto;background:var(--gold);color:#3a2600;font-weight:800;border:0;border-radius:18px;padding:8px 14px;display:flex;align-items:center;gap:8px;scroll-snap-align:start;text-decoration:none}
+.bagbtn svg{width:30px;height:30px}
+.st{scroll-margin-top:96px}
+@media(max-width:600px){.map{padding:6px 0}.stop{flex-basis:132px;min-height:46px;padding:6px 10px;gap:8px}.stop small{display:none}.stop svg{width:26px;height:30px}.stop .star{width:14px;height:14px}.bagbtn{padding:6px 12px}.st{scroll-margin-top:86px}.sthead svg{width:52px;height:62px}.theory .card h3{font-size:24px}}
+</style>
+<nav class="map" aria-label="Станції">
+ <div class="wrap"><div class="stops" id="stops"></div></div>
+</nav>
+
+<style>
+main{padding:clamp(20px,3vw,36px) 0 40px}
+.st{display:none}.st.on{display:block}
+.sthead{display:flex;gap:16px;align-items:center;color:#fff;margin-bottom:18px}
+.sthead svg{width:74px;height:88px;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.sthead h2{font-size:clamp(32px,4.6vw,48px);color:#fff;margin:0}
+.sthead p{margin:2px 0 0;color:#d7eadf}
+.theory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-bottom:22px}
+.theory .card h3{font-size:27px;color:var(--red)}
+.theory .wide{grid-column:1/-1}
+.tip{background:var(--soft);border-radius:14px;padding:10px 14px;margin:10px 0}
+.tip b:first-child{color:var(--red)}
+.e{color:var(--red);font-weight:800}
+.lbl{display:inline-block;background:var(--green);color:#fff;border-radius:8px;padding:0 8px;font-weight:800;font-size:14px}
+ul.rules{padding-left:1.1em;margin:.4em 0}ul.rules li{margin:.35em 0}
+.sec{color:#fff;font-size:clamp(28px,3.6vw,38px);margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+.sec svg{width:40px;height:40px}
+.next{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:14px;padding:12px 20px;font-weight:800;min-height:46px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+</style>
+<main class="wrap" id="main">
+
+<!-- СТАНЦІЯ 1 -->
+<section class="st" id="s1" data-ex="s1a s1b s1c s1d">
+ <div class="sthead"><svg><use href="#bells"/></svg><div><h2>Станція 1. Відмінки й відміни</h2><p>Вчимося ставити питання й розкладати слова по чотирьох «мішках»-відмінах.</p></div></div>
+ <div class="theory">
+  <div class="card">
+   <h3>Сім відмінків</h3>
+   <p>Іменник змінюється за відмінками — це і є <b>відмінювання</b>. Щоб визначити відмінок, ставимо питання від слова, якому підпорядковується іменник.</p>
+   <table class="stack"><thead><tr><th>Відмінок</th><th>Питання</th><th>Слово-помічник</th><th>Приклад</th></tr></thead><tbody>
+    <tr><td><b>Називний</b> (Н. в.)</td><td>хто? що?</td><td>є</td><td>Миколай</td></tr>
+    <tr><td><b>Родовий</b> (Р. в.)</td><td>кого? чого?</td><td>нема</td><td>Миколая</td></tr>
+    <tr><td><b>Давальний</b> (Д. в.)</td><td>кому? чому?</td><td>дати</td><td>Миколаєві</td></tr>
+    <tr><td><b>Знахідний</b> (Зн. в.)</td><td>кого? що?</td><td>бачу</td><td>Миколая</td></tr>
+    <tr><td><b>Орудний</b> (О. в.)</td><td>ким? чим?</td><td>милуюся</td><td>Миколаєм</td></tr>
+    <tr><td><b>Місцевий</b> (М. в.)</td><td>на кому? на чому?</td><td>на, у</td><td>на Миколаєві</td></tr>
+    <tr><td><b>Кличний</b> (Кл. в.)</td><td>—</td><td>звертання</td><td>Миколаю!</td></tr>
+   </tbody></table>
+   <div class="tip"><b>Пам’ятай:</b> Р. в. і Зн. в. обидва мають питання «кого?». Розрізняй їх за словом-помічником: <i>нема кого?</i> — Р. в., <i>бачу кого?</i> — Зн. в. Місцевий відмінок завжди вживається з прийменником.</div>
+  </div>
+  <div class="card">
+   <h3>Чотири відміни</h3>
+   <p><b>Відміни</b> — групи, на які поділяються іменники залежно від <b>роду</b> і <b>закінчення в Н. в. однини</b>.</p>
+   <table class="stack"><thead><tr><th>Відміна</th><th>Рід</th><th>Закінчення</th><th>Приклади</th></tr></thead><tbody>
+    <tr><td><b>І</b></td><td>чоловічий, жіночий, спільний</td><td><span class="e">-а (-я)</span></td><td>Олекса, Ілля, книжка, вулиця, староста</td></tr>
+    <tr><td><b>ІІ</b></td><td>чоловічий, середній</td><td>нульове, <span class="e">-о, -е, -я</span></td><td>степ, батько, жито, сонце, подвір’я</td></tr>
+    <tr><td><b>ІІІ</b></td><td>жіночий</td><td>нульове</td><td>честь, любов, а також <b>мати</b></td></tr>
+    <tr><td><b>IV</b></td><td>середній</td><td><span class="e">-а (-я)</span>, при відмінюванні з’являються суфікси <b>-ат-, -ят-, -ен-</b></td><td>дівча (дівчати), хлоп’я (хлоп’яти), ім’я (імені)</td></tr>
+   </tbody></table>
+   <div class="tip"><b>Як визначити відміну:</b> 1) постав слово в Н. в. однини; 2) визнач рід; 3) подивись на закінчення. <i>Микола</i> — чоловічий рід, але закінчення <b>-а</b>, тож це І відміна!</div>
+   <div class="tip"><b>Без відміни:</b> іменники, що мають лише множину (<i>двері, ножиці, сани</i>), і невідмінювані слова (<i>кафе, пальто, метро</i>).</div>
+  </div>
+ </div>
+ <h2 class="sec"><svg><use href="#g2"/></svg>Практика</h2>
+ <div class="exs"></div>
+</section>
+
+<!-- СТАНЦІЯ 2 -->
+<section class="st" id="s2" data-ex="s2a s2b s2c s2d s2e s2f s2g s2h s2i s2j">
+ <div class="sthead"><svg><use href="#tree"/></svg><div><h2>Станція 2. Іменники І відміни</h2><p>Зима, ялинка, свічка, пісня — усі вони з І відміни.</p></div></div>
+ <div class="theory">
+  <div class="card">
+   <h3>Хто тут живе</h3>
+   <p>Іменники <b>жіночого, чоловічого і спільного роду</b> із закінченням <span class="e">-а (-я)</span> в Н. в. однини: <i>зима, Микола, сирота, пісня, суддя</i>.</p>
+   <table class="stack"><thead><tr><th>Група</th><th>Основа закінчується на</th><th>Приклади</th></tr></thead><tbody>
+    <tr><td><b>Тверда</b></td><td>твердий нешиплячий приголосний (+ -а)</td><td>парта, зима, ялинка, Микола</td></tr>
+    <tr><td><b>М’яка</b></td><td>м’який приголосний або й (+ -я)</td><td>вишня, земля, мрія, Марія</td></tr>
+    <tr><td><b>Мішана</b></td><td>шиплячий ж, ч, ш, щ, дж (+ -а)</td><td>задача, груша, площа, межа</td></tr>
+   </tbody></table>
+   <div class="tip"><b>Чергування:</b> у Д. в. і М. в. однини перед <b>-і</b> звуки <b>г, к, х</b> змінюються на <b>з, ц, с</b>: нога — нозі, рука — руці, муха — мусі, ялинка — на ялинці.</div>
+  </div>
+  <div class="card">
+   <h3>Таблиця відмінювання (однина)</h3>
+   <div class="scroll"><table><thead><tr><th>Відмінок</th><th>Тверда</th><th>М’яка</th><th>М’яка (на й)</th><th>Мішана</th></tr></thead><tbody>
+    <tr><td>Н.</td><td>парт<span class="e">а</span></td><td>вишн<span class="e">я</span></td><td>мрі<span class="e">я</span></td><td>задач<span class="e">а</span></td></tr>
+    <tr><td>Р.</td><td>парт<span class="e">и</span></td><td>вишн<span class="e">і</span></td><td>мрі<span class="e">ї</span></td><td>задач<span class="e">і</span></td></tr>
+    <tr><td>Д.</td><td>парт<span class="e">і</span></td><td>вишн<span class="e">і</span></td><td>мрі<span class="e">ї</span></td><td>задач<span class="e">і</span></td></tr>
+    <tr><td>Зн.</td><td>парт<span class="e">у</span></td><td>вишн<span class="e">ю</span></td><td>мрі<span class="e">ю</span></td><td>задач<span class="e">у</span></td></tr>
+    <tr><td>О.</td><td>парт<span class="e">ою</span></td><td>вишн<span class="e">ею</span></td><td>мрі<span class="e">єю</span></td><td>задач<span class="e">ею</span></td></tr>
+    <tr><td>М.</td><td>(на) парт<span class="e">і</span></td><td>(на) вишн<span class="e">і</span></td><td>(у) мрі<span class="e">ї</span></td><td>(у) задач<span class="e">і</span></td></tr>
+    <tr><td>Кл.</td><td>парт<span class="e">о</span></td><td>вишн<span class="e">е (-ю)</span></td><td>мрі<span class="e">є</span></td><td>задач<span class="e">е</span></td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="card wide">
+   <h3>Особливі закінчення</h3>
+   <ul class="rules">
+    <li><span class="lbl">Кл. в.</span> <b>-о</b> — тверда група: <i>сестро, донько, Ганно Михайлівно, перемого</i>; <b>-е</b> — м’яка й мішана: <i>земле, душе, круче, гривне</i>; <b>-є</b> — після голосного й апострофа: <i>Маріє, мріє, Соломіє</i>; <b>-ю</b> — пестливі слова: <i>бабусю, матусю, доню, Галю</i>.</li>
+    <li><span class="lbl">Р. в. мн.</span> зазвичай <b>нульове</b> закінчення: <i>хат, книжок, пісень</i>; <b>-ей</b>: <i>мишей, сімей, статей</i> (подвоєне <b>тт</b> зникає!); <b>-ів</b>: <i>суддів</i>, прізвища <i>Шевченків</i>. Бувають варіанти: <i>губ — губів, мам — мамів</i>.</li>
+    <li><span class="lbl">О. в. мн.</span> <b>-ами, -ями</b>: <i>зимами, піснями</i>; зрідка <b>-ми</b>: <i>слізьми</i> (і <i>сльозами</i>), <i>свиньми</i> (і <i>свинями</i>).</li>
+   </ul>
+  </div>
+ </div>
+ <h2 class="sec"><svg><use href="#g2"/></svg>Практика</h2>
+ <div class="exs"></div>
+</section>
+
+<!-- СТАНЦІЯ 3 -->
+<section class="st" id="s3" data-ex="s3a s3b s3c s3d s3e s3f s3g s3h s3i s3j">
+ <div class="sthead"><svg><use href="#snowman"/></svg><div><h2>Станція 3. Іменники ІІ відміни</h2><p>Найбільша й найхитріша відміна: сніг, вечір, батько, село, поле.</p></div></div>
+ <div class="theory">
+  <div class="card">
+   <h3>Хто тут живе</h3>
+   <p>Іменники <b>чоловічого роду</b> з нульовим закінченням або <b>-о</b> (<i>сніг, кінь, батько, Петро</i>) і <b>середнього роду</b> на <b>-о, -е, -я</b> (<i>село, поле, подвір’я</i>), крім тих, що належать до IV відміни.</p>
+   <table class="stack"><thead><tr><th>Група</th><th>Основа на</th><th>Приклади</th></tr></thead><tbody>
+    <tr><td><b>Тверда</b></td><td>твердий нешиплячий</td><td>дуб, удод, палац, успіх, батько, Петро</td></tr>
+    <tr><td><b>М’яка</b></td><td>м’який (а також с. р. на -е)</td><td>велетень, звичай, край, татуньо; море, сонце, поле</td></tr>
+    <tr><td><b>Мішана</b></td><td>твердий шиплячий</td><td>дощ, сторож, слухач, ткач, товариш; вітрище, дубище</td></tr>
+   </tbody></table>
+   <div class="tip"><b>Слова на -р:</b> <b>тверді</b> — односкладові (<i>мир, двір</i>) та іншомовні з наголосом на основі (<i>абажур, долар, футляр</i>); <b>м’які</b> — на -ар, -ир, коли наголос переходить на закінчення (<i>лікар — лікаря, кобзар, буквар, сухар</i>); <b>мішані</b> — на -яр з наголосом на закінченні (<i>школяр — школяра, пісняр, газетяр</i>).</div>
+  </div>
+  <div class="card">
+   <h3>Таблиця відмінювання (однина)</h3>
+   <div class="scroll"><table><thead><tr><th></th><th>Тверда</th><th>М’яка</th><th>Мішана</th><th>Сер. рід</th><th>Сер. рід</th></tr></thead><tbody>
+    <tr><td>Н.</td><td>дуб</td><td>край</td><td>товариш</td><td>сел<span class="e">о</span></td><td>пол<span class="e">е</span></td></tr>
+    <tr><td>Р.</td><td>дуб<span class="e">а</span></td><td>кра<span class="e">ю</span></td><td>товариш<span class="e">а</span></td><td>сел<span class="e">а</span></td><td>пол<span class="e">я</span></td></tr>
+    <tr><td>Д.</td><td>дуб<span class="e">ові (-у)</span></td><td>кра<span class="e">єві (-ю)</span></td><td>товариш<span class="e">еві (-у)</span></td><td>сел<span class="e">у</span></td><td>пол<span class="e">ю</span></td></tr>
+    <tr><td>Зн.</td><td>дуб</td><td>край</td><td>товариш<span class="e">а</span></td><td>сел<span class="e">о</span></td><td>пол<span class="e">е</span></td></tr>
+    <tr><td>О.</td><td>дуб<span class="e">ом</span></td><td>кра<span class="e">єм</span></td><td>товариш<span class="e">ем</span></td><td>сел<span class="e">ом</span></td><td>пол<span class="e">ем</span></td></tr>
+    <tr><td>М.</td><td>на дуб<span class="e">і (-ові)</span></td><td>у кра<span class="e">ї (-ю)</span></td><td>на товариш<span class="e">еві (-у)</span></td><td>у сел<span class="e">і</span></td><td>у пол<span class="e">і</span></td></tr>
+    <tr><td>Кл.</td><td>дуб<span class="e">е</span></td><td>кра<span class="e">ю</span></td><td>товариш<span class="e">у</span></td><td>сел<span class="e">о</span></td><td>пол<span class="e">е</span></td></tr>
+   </tbody></table></div>
+   <div class="tip"><b>Д. в.:</b> назви людей частіше мають <b>-ові, -еві, -єві</b>: <i>батькові, учителеві, Миколаєві</i>. Якщо поруч два такі слова, чергуй: <i>Петрові Івановичу</i>.</div>
+  </div>
+  <div class="card wide">
+   <h3>Родовий відмінок однини: -а (-я) чи -у (-ю)?</h3>
+   <div class="theory" style="margin:0">
+    <div class="tip" style="margin:0"><b>-а (-я)</b> — конкретне, що можна порахувати чи «потримати»:
+     <ul class="rules"><li>істоти: <i>учня, Миколая, хлопчика</i></li><li>предмети, техніка, побут: <i>олівця, ножа, комп’ютера, стільця</i></li><li>дерева: <i>дуба, клена, ясеня</i></li><li>міри, гроші, місяці й дні: <i>метра, долара, грудня, понеділка</i></li><li>частини тіла, вироби з борошна: <i>пальця, носа, калача, бублика</i></li><li>міста на -ськ, -град, -піль, -мир, -ів: <i>Луцька, Тернополя, Житомира, Києва, Львова</i>; річки з наголосом на кінці: <i>Дніпра</i></li></ul></div>
+    <div class="tip" style="margin:0"><b>-у (-ю)</b> — абстрактне, збірне, речовини, явища:
+     <ul class="rules"><li>почуття, стани, хвороби: <i>страху, жалю, сміху, грипу</i></li><li>явища природи: <i>снігу, вітру, морозу</i> (але казковий <i>Мороза</i>)</li><li>речовини: <i>цукру, борщу, йоду</i></li><li>збірні назви: <i>хору, рою, оркестру</i></li><li>споруди, приміщення: <i>будинку, вокзалу, коридору</i></li><li>країни, острови, озера, річки: <i>Єгипту, Кіпру, Дунаю</i>; префіксальні: <i>успіху, виступу</i></li></ul></div>
+   </div>
+  </div>
+  <div class="card wide">
+   <h3>Кличний і родовий множини</h3>
+   <ul class="rules">
+    <li><span class="lbl">Кл. в.</span> <b>-у</b> — тверда група із суфіксами -ик, -ок, -ко та деякі мішані: <i>батьку, синку, діду, тату, сину, товаришу, читачу</i>; <b>-ю</b> — м’яка група: <i>Андрію, Василю, краю, учителю, Ігорю</i>; <b>-е</b> — тверда група: <i>Петре, Іване, Києве, друже, козаче</i> (г → ж, к → ч), слова на -ець: <i>хлопче, шевче</i>, мішані на -яр: <i>пісняре</i>.</li>
+    <li><span class="lbl">Р. в. мн.</span> <b>-ів (-їв)</b> — чоловічий рід: <i>друзів, дощів, гаїв</i>; <b>нульове</b> — середній рід: <i>вікон, завдань, відер, боліт</i>; <b>-ей</b> — кілька слів: <i>гостей, коней, очей, плечей</i>.</li>
+    <li><span class="lbl">М. в. мн.</span> <b>-ах</b> (тверда, мішана), <b>-ях</b> (м’яка): <i>на дубах, в озерах, на обличчях</i>.</li>
+   </ul>
+  </div>
+ </div>
+ <h2 class="sec"><svg><use href="#g2"/></svg>Практика</h2>
+ <div class="exs"></div>
+</section>
+
+<!-- СТАНЦІЯ 4 -->
+<section class="st" id="s4" data-ex="s4a s4b s4c s4d s4e s4f s4g s4h s4i s4j">
+ <div class="sthead"><svg><use href="#candle"/></svg><div><h2>Станція 4. Іменники ІІІ відміни</h2><p>Ніч, радість, любов, сіль — і, звісно, мати.</p></div></div>
+ <div class="theory">
+  <div class="card">
+   <h3>Хто тут живе</h3>
+   <p>Іменники <b>жіночого роду з нульовим закінченням</b> (<i>ніч, тінь, радість, любов</i>) і слово <b>мати</b>.</p>
+   <div class="scroll"><table><thead><tr><th></th><th>ніч</th><th>радість</th><th>любов</th><th>мати</th></tr></thead><tbody>
+    <tr><td>Н.</td><td>ніч</td><td>радість</td><td>любов</td><td>мати</td></tr>
+    <tr><td>Р.</td><td>ноч<span class="e">і</span></td><td>радост<span class="e">і</span></td><td>любов<span class="e">і</span></td><td>матер<span class="e">і</span></td></tr>
+    <tr><td>Д.</td><td>ноч<span class="e">і</span></td><td>радост<span class="e">і</span></td><td>любов<span class="e">і</span></td><td>матер<span class="e">і</span></td></tr>
+    <tr><td>Зн.</td><td>ніч</td><td>радість</td><td>любов</td><td>матір</td></tr>
+    <tr><td>О.</td><td>ніч<span class="e">чю</span></td><td>радіст<span class="e">ю</span></td><td>любов<span class="e">’ю</span></td><td>матір<span class="e">’ю</span></td></tr>
+    <tr><td>М.</td><td>у ноч<span class="e">і</span></td><td>у радост<span class="e">і</span></td><td>у любов<span class="e">і</span></td><td>на матер<span class="e">і</span></td></tr>
+    <tr><td>Кл.</td><td>ноч<span class="e">е</span></td><td>радост<span class="e">е</span></td><td>любов<span class="e">е</span></td><td>мати</td></tr>
+   </tbody></table></div>
+   <div class="tip"><b>Чергування:</b> і в закритому складі змінюється на о, е у відкритому: <i>ніч — ночі, сіль — солі, піч — печі, осінь — осені, радість — радості</i>.</div>
+  </div>
+  <div class="card">
+   <h3>Орудний відмінок: -ю</h3>
+   <ul class="rules">
+    <li><b>Подвоюємо</b>, якщо основа закінчується <b>одним</b> приголосним після голосного (крім губних і р): <i>ніч — ніччю, сіль — сіллю, тінь — тінню, мідь — міддю, мить — миттю, подорож — подорожжю, осінь — осінню</i>.</li>
+    <li><b>Не подвоюємо</b>, якщо в кінці основи <b>два приголосні</b> або щ: <i>радість — радістю, повість — повістю, честь — честю, жовч — жовчю</i>.</li>
+    <li><b>Апостроф</b> після губних <b>б, п, в, м, ф</b> і <b>р</b>: <i>любов — любов’ю, кров — кров’ю, верф — верф’ю, матір — матір’ю</i>.</li>
+   </ul>
+   <div class="tip"><b>Р. в. мн.</b> — закінчення <b>-ей</b>: <i>ночей, радостей, тіней, областей, подорожей, відповідей</i>; але <i>матерів</i>.</div>
+   <div class="tip"><b>Пастка!</b> Слова <i>біль, степ, тюль, шампунь, рояль</i> в українській мові — <b>чоловічого роду</b>, тому вони з ІІ відміни: <i>сильний біль, широкий степ</i>.</div>
+   <div class="tip"><b>Цікаво:</b> за правописом 2019 р. у Р. в. можна писати й <b>-и</b> після збігу приголосних із -ть та у словах <i>кров, любов, осінь, сіль</i>: <i>радості й радости, крові й крови</i>.</div>
+  </div>
+ </div>
+ <h2 class="sec"><svg><use href="#g2"/></svg>Практика</h2>
+ <div class="exs"></div>
+</section>
+
+<!-- СТАНЦІЯ 5 -->
+<section class="st" id="s5" data-ex="s5a s5b s5c s5d s5e s5f s5g s5h s5i s5j">
+ <div class="sthead"><svg><use href="#lamb"/></svg><div><h2>Станція 5. Іменники IV відміни</h2><p>Ягнятко, кошеня, курча й ім’я — маленька, але особлива відміна.</p></div></div>
+ <div class="theory">
+  <div class="card">
+   <h3>Хто тут живе</h3>
+   <p>Іменники <b>середнього роду</b> на <span class="e">-а (-я)</span>, у яких при відмінюванні з’являються суфікси <b>-ат-, -ят-, -ен-</b>:</p>
+   <ul class="rules">
+    <li>назви малят: <i>курча (курчати), кошеня (кошеняти), ягня, теля, лоша, дівча, хлоп’я, гусеня, зайченя</i>;</li>
+    <li>слова на -м’я: <i>ім’я (імені), плем’я, тім’я, вим’я, сім’я</i> (насіння).</li>
+   </ul>
+   <div class="tip"><b>Пастки:</b> <i>сім’я</i> у значенні «родина» — жіночого роду, І відміна (<i>сім’ї</i>). <i>Подвір’я, зілля, знання</i> — ІІ відміна: суфіксів -ат-, -ят-, -ен- у них немає.</div>
+   <ul class="rules">
+    <li><span class="lbl">Р. в.</span> з -ат- (-ят-) — <b>-и</b>: <i>теляти, лошати</i>; з -ен- — <b>-і</b>: <i>імені, племені</i> (або <i>ім’я, плем’я</i>).</li>
+    <li><span class="lbl">О. в.</span> суфікс -ат- (-ят-) <b>зникає</b>: <i>телям, лошам, курчам</i>; зі словами на -м’я дві форми: <i>ім’ям — іменем, плем’ям — племенем</i>.</li>
+    <li><span class="lbl">Кл. в.</span> такий самий, як Н. в.: <i>кошеня!, ім’я!</i></li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>Таблиця відмінювання</h3>
+   <div class="scroll"><table><thead><tr><th></th><th>курча</th><th>кошеня</th><th>ім’я</th><th>мн.: курчата</th><th>мн.: імена</th></tr></thead><tbody>
+    <tr><td>Н.</td><td>курча</td><td>кошеня</td><td>ім’я</td><td>курча<span class="e">та</span></td><td>імен<span class="e">а</span></td></tr>
+    <tr><td>Р.</td><td>курча<span class="e">ти</span></td><td>кошеня<span class="e">ти</span></td><td>імен<span class="e">і</span> (ім’я)</td><td>курча<span class="e">т</span></td><td>імен</td></tr>
+    <tr><td>Д.</td><td>курча<span class="e">ті</span></td><td>кошеня<span class="e">ті</span></td><td>імен<span class="e">і</span></td><td>курча<span class="e">там</span></td><td>імен<span class="e">ам</span></td></tr>
+    <tr><td>Зн.</td><td>курча</td><td>кошеня</td><td>ім’я</td><td>курча<span class="e">т</span></td><td>імен<span class="e">а</span></td></tr>
+    <tr><td>О.</td><td>курч<span class="e">ам</span></td><td>кошен<span class="e">ям</span></td><td>ім’<span class="e">ям</span> (імен<span class="e">ем</span>)</td><td>курча<span class="e">тами</span></td><td>імен<span class="e">ами</span></td></tr>
+    <tr><td>М.</td><td>на курча<span class="e">ті</span></td><td>на кошеня<span class="e">ті</span></td><td>в імен<span class="e">і</span></td><td>на курча<span class="e">тах</span></td><td>в імен<span class="e">ах</span></td></tr>
+    <tr><td>Кл.</td><td>курча</td><td>кошеня</td><td>ім’я</td><td>курча<span class="e">та</span></td><td>імен<span class="e">а</span></td></tr>
+   </tbody></table></div>
+   <div class="tip"><b>Підказка:</b> щоб перевірити, чи слово з IV відміни, постав його в Р. в. Якщо з’явилося <i>-ати, -яти, -ені</i> — так, це IV відміна!</div>
+  </div>
+ </div>
+ <h2 class="sec"><svg><use href="#g2"/></svg>Практика</h2>
+ <div class="exs"></div>
+</section>
+
+<!-- СТАНЦІЯ 6 -->
+<section class="st" id="s6" data-ex="s6a s6b s6c s6d s6e s6f s6g s6h s6i s6j">
+ <div class="sthead"><svg><use href="#g0"/></svg><div><h2>Станція 6. Узагальнення</h2><p>Збираємо все разом, вчимося звертатися на ім’я та по батькові — і граємо на швидкість.</p></div></div>
+ <div class="theory">
+  <div class="card">
+   <h3>Шпаргалка: усі відміни разом</h3>
+   <div class="scroll"><table><thead><tr><th></th><th>І</th><th>ІІ</th><th>ІІІ</th><th>IV</th></tr></thead><tbody>
+    <tr><td>Н.</td><td>зима</td><td>сніг</td><td>ніч</td><td>ягня</td></tr>
+    <tr><td>Р.</td><td>зим<span class="e">и</span></td><td>сніг<span class="e">у</span></td><td>ноч<span class="e">і</span></td><td>ягня<span class="e">ти</span></td></tr>
+    <tr><td>Д.</td><td>зим<span class="e">і</span></td><td>сніг<span class="e">ові</span></td><td>ноч<span class="e">і</span></td><td>ягня<span class="e">ті</span></td></tr>
+    <tr><td>Зн.</td><td>зим<span class="e">у</span></td><td>сніг</td><td>ніч</td><td>ягня</td></tr>
+    <tr><td>О.</td><td>зим<span class="e">ою</span></td><td>сніг<span class="e">ом</span></td><td>ніч<span class="e">чю</span></td><td>ягн<span class="e">ям</span></td></tr>
+    <tr><td>М.</td><td>у зим<span class="e">і</span></td><td>на сніг<span class="e">у</span></td><td>у ноч<span class="e">і</span></td><td>на ягня<span class="e">ті</span></td></tr>
+    <tr><td>Кл.</td><td>зим<span class="e">о</span></td><td>сніж<span class="e">е</span></td><td>ноч<span class="e">е</span></td><td>ягня</td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="card">
+   <h3>Імена по батькові</h3>
+   <p>Чоловічі утворюємо за допомогою <b>-ович (-йович, -ьович)</b>, жіночі — <b>-івн(а), -ївн(а)</b>: <i>Макарович, Олексійович, Васильович; Макарівна, Олексіївна, Василівна</i>.</p>
+   <div class="tip"><b>Винятки:</b> Ілля — Ілліч, Іллівна; Лука — Лукич, Луківна; Хома — Хомич (Хомович), Хомівна; Сава — Савич (Савович), Савівна; Кузьма — Кузьмич, Кузьмівна; Яків — Якович, Яківна; Григорій — Григорович, Григорівна; Микола — Миколайович (Миколович), Миколаївна (Миколівна).</div>
+   <div class="scroll"><table><thead><tr><th></th><th>Олег Андрійович</th><th>Любов Василівна</th></tr></thead><tbody>
+    <tr><td>Р.</td><td>Олега Андрійовича</td><td>Любові Василівни</td></tr>
+    <tr><td>Д.</td><td>Олегу Андрійовичу</td><td>Любові Василівні</td></tr>
+    <tr><td>О.</td><td>Олегом Андрійовичем</td><td>Любов’ю Василівною</td></tr>
+    <tr><td>Кл.</td><td>Олеже (Олегу) Андрійовичу</td><td>Любове Василівно</td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+ <h2 class="sec"><svg><use href="#g2"/></svg>Практика</h2>
+ <div class="exs"></div>
+</section>
+</main>
+
+<style>
+.ex{margin-bottom:20px}
+.exh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.exh h3{font-size:clamp(24px,3vw,30px);color:var(--green);margin:0}
+.kind{font-size:13px;font-weight:800;color:var(--muted);display:block;font-family:Nunito,sans-serif;margin-bottom:2px}
+.got{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--muted)}.got svg{width:34px;height:34px;opacity:.25}.got.yes svg{opacity:1}.got.yes{color:var(--green)}
+.intro{color:var(--muted);margin:.3em 0 1em}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q p{margin:0 0 8px;font-weight:600}.q p b{color:var(--red);background:var(--soft);padding:0 4px;border-radius:5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.op{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600}
+.op:hover:not(:disabled){border-color:var(--gold)}
+.op.ok{background:var(--okbg);border-color:var(--green)}.op.no{background:var(--badbg);border-color:var(--red)}
+.op:disabled{cursor:default}
+.fb{margin:6px 0 0;font-size:15px;color:var(--muted)}.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:2px dashed var(--line);border-radius:16px;min-height:62px;margin-bottom:12px}
+.chip{background:var(--soft);border:2px solid transparent;border-radius:999px;padding:7px 14px;font-weight:800;min-height:44px}
+.chip[aria-pressed=true]{border-color:var(--red);transform:translateY(-2px);box-shadow:0 4px 0 var(--gold)}
+.chip.ok{background:var(--okbg);color:var(--green);font-weight:600;min-height:0;padding:3px 10px}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.bin{border:0;text-align:left;border-radius:16px;padding:10px;min-height:110px;background:linear-gradient(var(--soft),var(--soft)) padding-box;outline:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.bin>b{font-family:Lobster,serif;font-weight:400;font-size:21px;color:var(--red)}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin.hot{outline-color:var(--gold)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.row label{font-weight:600}.row label i{color:var(--muted);font-style:normal;font-size:14px}
+.row input{font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+.row input.ok{border-color:var(--green);background:var(--okbg)}.row input.no{border-color:var(--red)}
+.row .fb{grid-column:1/-1;margin:0}
+@media(max-width:560px){.row{grid-template-columns:1fr auto}.row label{grid-column:1/-1}}
+.trow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.tp{flex:1 1 300px;font-weight:600;line-height:2.3}.tp b{color:var(--red);background:var(--soft);padding:0 4px;border-radius:5px}.nn{color:var(--muted)}.tp input{font:inherit;font-size:16px;padding:4px 10px;margin:0 4px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;max-width:100%;vertical-align:middle}.tp input.ok{border-color:var(--green);background:var(--okbg)}.tp input.no{border-color:var(--red)}.trow .fb{flex-basis:100%;margin:0}.tp input.end{margin-left:1px;text-align:center}.btn:disabled{opacity:.35;cursor:default}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt>div{display:grid;gap:8px;align-content:start}
+.mt .op{text-align:left}
+.foot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.score{font-weight:800}
+.blz{text-align:center;padding:10px 0}
+.blz .word{font-family:Lobster,serif;font-size:clamp(44px,8vw,72px);color:var(--red);margin:10px 0}
+.blz .bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden;max-width:420px;margin:0 auto}.blz .bar i{display:block;height:100%;background:var(--green);transition:width .2s linear}
+.blz .opts{justify-content:center}.blz .op{min-width:110px;font-size:20px;font-weight:800}
+.stat{display:flex;gap:18px;justify-content:center;font-weight:800;margin-top:8px}
+</style>
+
+<style>
+.bag{padding:10px 0 60px}
+.bag .card{display:grid;gap:14px}
+.bag h2{font-size:clamp(30px,4vw,42px);color:var(--red);margin:0}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.gift{background:var(--soft);border-radius:16px;padding:10px;text-align:center;font-size:13px;font-weight:600}
+.gift svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.empty{color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(5,20,14,.66);display:grid;place-items:center;z-index:100;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:26px;max-width:460px;width:100%;padding:24px;text-align:center;position:relative;border:4px solid var(--gold);animation:pop .4s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.mbox .pics{display:flex;justify-content:center;align-items:flex-end;gap:4px}
+.mbox .pics .n{width:130px;height:162px}.mbox .pics .g{width:96px;height:96px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.mbox h3{font-size:32px;color:var(--red);margin:8px 0 4px}
+.mbox p{margin:0 0 14px}
+footer{color:#cfe5d8;text-align:center;font-size:14px;padding:0 0 30px}
+</style>
+<section class="bag wrap" id="bag">
+ <div class="card">
+  <h2>Мішок подарунків від Святого Миколая</h2>
+  <p class="empty" id="bagnote">Тут з’являтимуться подарунки, які ти заробиш на станціях.</p>
+  <div class="shelf" id="shelf"></div>
+  <div><button class="btn alt" id="reset">Почати мандрівку спочатку</button></div>
+ </div>
+</section>
+<footer>Тренажер для 6 класу · прогрес зберігається лише в цьому браузері</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="mbox">
+  <div class="pics"><svg class="n" viewBox="0 0 240 300"><use href="#nick"/></svg><svg class="g" id="mg" viewBox="0 0 100 100"><use href="#g0"/></svg></div>
+  <h3 id="mt">Молодець!</h3>
+  <p id="mx"></p>
+  <button class="btn" id="mclose">Дякую, Миколаю!</button>
+ </div>
+</div>
+
+<script>
+{
+const CASES=['Називний','Родовий','Давальний','Знахідний','Орудний','Місцевий','Кличний'];
+const VID=['І','ІІ','ІІІ','IV'];
+const GIFTS=[['g0','Червоний подарунок'],['g4','Медовий пряник'],['g2','Ялинкова кулька'],['g3','Цукрова тросточка'],['g6','Тепла рукавичка'],['g7','Срібний дзвіночок'],['g1','Зелений подарунок'],['g8','Шкарпетка з сюрпризом'],['g5','Різдвяна зірочка']];
+const ST=[['s1','bells','Відмінки і відміни'],['s2','tree','І відміна'],['s3','snowman','ІІ відміна'],['s4','candle','ІІІ відміна'],['s5','lamb','IV відміна'],['s6','g0','Узагальнення']];
+
+/* ---------- ДАНІ ВПРАВ ---------- */
+const EX={
+s1a:{t:'match',k:'Гра на пари',title:'Відмінок і його питання',intro:'Натисни на відмінок, а потім — на його питання зі словом-помічником.',pairs:[['Називний','є — хто? що?'],['Родовий','нема — кого? чого?'],['Давальний','дати — кому? чому?'],['Знахідний','бачу — кого? що?'],['Орудний','милуюся — ким? чим?'],['Місцевий','на, у — кому? чому?'],['Кличний','звертання']]},
+s1b:{t:'mcq',k:'Тест',title:'Визнач відмінок виділеного слова',intro:'Постав питання від дієслова до виділеного іменника.',opts:CASES,items:[
+ ['Святий Миколай приніс <b>подарунки</b>.',3,'приніс що? — Зн. в.'],
+ ['На <b>ялинці</b> сяють вогники.',5,'на чому? — М. в.'],
+ ['Мама подарувала <b>сестрі</b> книжку.',2,'подарувала кому? — Д. в.'],
+ ['Ми прикрасили хату <b>гірляндою</b>.',4,'прикрасили чим? — О. в.'],
+ ['Біля <b>ялинки</b> стоять санчата.',1,'біля чого? — Р. в.'],
+ ['<b>Сніг</b> вкрив подвір’я.',0,'що вкрило? — Н. в., це підмет.'],
+ ['<b>Миколаю</b>, дякуємо за дива!',6,'Звертання — Кл. в.'],
+ ['Діти колядували <b>сусідам</b>.',2,'колядували кому? — Д. в.'],
+ ['Зоря засяяла над <b>містом</b>.',4,'над чим? — О. в.'],
+ ['У <b>листі</b> Оленка попросила ковзани.',5,'у чому? — М. в.'],
+ ['За вікном не видно <b>місяця</b>.',1,'не видно чого? — Р. в.'],
+ ['Тато приніс <b>ялинку</b>.',3,'приніс що? — Зн. в.']]},
+s1c:{t:'sort',why:['чоловічий, жіночий або спільний рід із закінченням -а (-я)','чоловічий рід із нульовим закінченням чи -о або середній рід на -о, -е, -я','жіночий рід із нульовим закінченням (і слово мати)','середній рід, у Р. в. з’являється -ат-, -ят- або -ен-'],k:'Гра-сортування',title:'Розклади слова по мішках-відмінах',intro:'Натисни на слово, а потім — на мішок потрібної відміни.',bins:['І відміна','ІІ відміна','ІІІ відміна','IV відміна'],items:[['зима',0],['свічка',0],['Микола',0],['пісня',0],['суддя',0],['Ілля',0],['сніг',1],['свято',1],['поле',1],['подвір’я',1],['батько',1],['вечір',1],['ніч',2],['радість',2],['мати',2],['сіль',2],['кошеня',3],['ягня',3],['ім’я',3],['лоша',3]]},
+s1d:{t:'mcq',k:'Тест',title:'Хитрі запитання про відміни',items:[
+ ['До якої відміни належить слово <b>Микола</b>?',['І','ІІ','ІІІ','IV'],0,'Чоловічий рід, але закінчення -а, тому І відміна.'],
+ ['<b>Сім’я</b> у значенні «родина» належить до…',['І відміни','ІІ відміни','IV відміни','жодної'],0,'Жіночий рід, закінчення -я — І відміна.'],
+ ['Слово <b>мати</b> належить до…',['І відміни','ІІІ відміни','IV відміни','ІІ відміни'],1,'Мати — особливе слово ІІІ відміни.'],
+ ['Слово <b>степ</b> в українській мові…',['чоловічого роду, ІІ відміна','жіночого роду, ІІІ відміна','середнього роду, ІІ відміна','не має відміни'],0,'Широкий степ — чоловічий рід.'],
+ ['Який іменник <b>не має</b> відміни?',['ножиці','ніч','ніж','ніжка'],0,'Ножиці мають лише множину.'],
+ ['<b>Подвір’я</b> належить до…',['ІІ відміни','IV відміни','І відміни','ІІІ відміни'],0,'Середній рід на -я без суфіксів -ат-, -ят-, -ен- — ІІ відміна.'],
+ ['Відміну іменника визначаємо за формою…',['Н. в. однини','Р. в. однини','Н. в. множини','О. в. однини'],0,'Завжди беремо початкову форму — Н. в. однини.'],
+ ['Який рядок містить лише слова ІІІ відміни?',['тінь, честь, мати','біль, тінь, ніч','степ, сіль, любов','сім’я, тінь, мідь'],0,'Біль і степ — чоловічого роду, сім’я — І відміна.']]},
+
+s2a:{t:'sort',why:['основа на твердий нешиплячий приголосний','основа на м’який приголосний або й','основа на шиплячий ж, ч, ш, щ'],k:'Гра-сортування',title:'Тверда, м’яка чи мішана група?',intro:'Подивись, на який приголосний закінчується основа.',bins:['Тверда','М’яка','Мішана'],items:[['зима',0],['гора',0],['свічка',0],['ялинка',0],['Микола',0],['пісня',1],['земля',1],['мрія',1],['Марія',1],['зоря',1],['хвоя',1],['груша',2],['задача',2],['площа',2],['межа',2],['каша',2]]},
+s2b:{t:'mcq',k:'Тест',title:'Обери правильне закінчення',items:[
+ ['Лист від сестр…',['-и','-і','-е'],0,'Тверда група, Р. в.: сестри.'],
+ ['Подарунок для Марі…',['-ї','-і','-и'],0,'Основа на й, Р. в.: Марії.'],
+ ['Ми підійшли до криниц…',['-і','-и','-ї'],0,'М’яка група, Р. в.: криниці.'],
+ ['Милуюся вишн…',['-ею','-ою','-єю'],0,'М’яка група, О. в.: вишнею.'],
+ ['Працюю над задач…',['-ею','-ою','-єю'],0,'Мішана група, О. в.: задачею.'],
+ ['Живу мрі…',['-єю','-ею','-ою'],0,'Після голосного: мрією.'],
+ ['Сани мчать по…',['дорозі','дорогі','дорогу'],0,'г → з перед -і: дорозі.'],
+ ['Іграшка висить на…',['ялинці','ялинкі','ялинки'],0,'к → ц перед -і: на ялинці.'],
+ ['Не заважай…',['мусі','мухі','мухе'],0,'х → с перед -і: мусі.'],
+ ['Тримаю подарунок у…',['руці','рукі','руки'],0,'к → ц перед -і: у руці.']]},
+s2c:{t:'mcq',k:'Тест',title:'Як звернутися? Кличний відмінок',items:[
+ ['Оксана',['Оксано','Оксане','Оксаню'],0,'Тверда група — -о.'],
+ ['Марія',['Маріє','Марію','Маріо'],0,'Після голосного — -є.'],
+ ['бабуся',['бабусю','бабусе','бабусьо'],0,'Пестливе слово — -ю.'],
+ ['земля',['земле','земльо','землю'],0,'М’яка група — -е.'],
+ ['Ілля',['Ілле','Іллю','Ілля'],0,'М’яка група — -е: Ілле.'],
+ ['сестра',['сестро','сестре','сестра'],0,'Тверда група — -о.'],
+ ['Ганна Михайлівна',['Ганно Михайлівно','Ганна Михайлівна','Ганно Михайлівна'],0,'Обидва слова — у Кл. в.'],
+ ['душа',['душе','душо','душу'],0,'Мішана група — -е.'],
+ ['Соломія',['Соломіє','Соломіо','Соломію'],0,'Після голосного — -є.'],
+ ['Микола',['Миколо','Миколаю','Миколе'],0,'Тверда група — -о.']]},
+s2d:{t:'mcq',k:'Тест',title:'Багато чого? Родовий відмінок множини',items:[
+ ['ялинка',['ялинок','ялинків','ялинкей'],0,'Нульове закінчення, з’являється о.'],
+ ['миша',['мишей','миш','мишів'],0,'Закінчення -ей.'],
+ ['стаття',['статей','статтей','статтів'],0,'-ей, і подвоєне т зникає.'],
+ ['суддя',['суддів','суддей','судь'],0,'Чоловічий рід — -ів.'],
+ ['пісня',['пісень','пісній','пісней'],0,'Нульове закінчення, з’являється е.'],
+ ['сім’я',['сімей','сім’їв','сім’ї'],0,'Закінчення -ей.'],
+ ['хата',['хат','хатів','хатей'],0,'Нульове закінчення.'],
+ ['свічка',['свічок','свічків','свічкей'],0,'Нульове закінчення, з’являється о.'],
+ ['гора',['гір','горів','горей'],0,'Нульове закінчення, о → і.']]},
+
+s3a:{t:'sort',why:['основа на твердий нешиплячий (на -р — односкладові та іншомовні з наголосом на основі)','основа на м’який приголосний або й (на -ар, -ир з наголосом на закінченні)','основа на шиплячий (на -яр з наголосом на закінченні)'],k:'Гра-сортування',title:'Групи ІІ відміни',intro:'Не забудь про правило слів на -р!',bins:['Тверда','М’яка','Мішана'],items:[['сніг',0],['дуб',0],['село',0],['батько',0],['абажур',0],['долар',0],['край',1],['кінь',1],['учень',1],['лікар',1],['море',1],['кобзар',1],['ключ',2],['товариш',2],['сторож',2],['дощ',2],['школяр',2],['пісняр',2]]},
+s3b:{t:'sort',why:['це щось конкретне: істота, предмет, дерево, місяць, міра чи місто','це явище, почуття, речовина, збірне поняття, споруда чи назва країни або річки'],k:'Гра-сортування',title:'Два мішки: -а (-я) чи -у (-ю)?',intro:'Постав слово в Р. в. однини і поклади в потрібний мішок.',bins:['-а (-я)','-у (-ю)'],items:[['олівець',0],['Миколай',0],['учень',0],['дуб',0],['грудень',0],['понеділок',0],['метр',0],['калач',0],['комп’ютер',0],['Київ',0],['сніг',1],['вітер',1],['мороз',1],['сміх',1],['страх',1],['цукор',1],['борщ',1],['хор',1],['вокзал',1],['Дунай',1]]},
+s3c:{t:'mcq',k:'Тест',title:'Кличний відмінок',items:[
+ ['Миколай',['Миколаю','Миколає','Миколай'],0,'М’яка група — -ю.'],
+ ['Петро',['Петре','Петро','Петру'],0,'Тверда група — -е.'],
+ ['друг',['друже','другу','друге'],0,'г → ж: друже.'],
+ ['козак',['козаче','козаку','козаке'],0,'к → ч: козаче.'],
+ ['батько',['батьку','батьке','батько'],0,'Суфікс -к- — закінчення -у.'],
+ ['Андрій',['Андрію','Андріє','Андрій'],0,'М’яка група — -ю.'],
+ ['хлопець',['хлопче','хлопцю','хлопець'],0,'Слова на -ець — -е з чергуванням: хлопче.'],
+ ['учитель',['учителю','учителе','учитель'],0,'М’яка група — -ю.'],
+ ['товариш',['товаришу','товарише','товаришю'],0,'Мішана група — -у.'],
+ ['Іван',['Іване','Івану','Іваню'],0,'Тверда група — -е.'],
+ ['Київ',['Києве','Києву','Київе'],0,'Києве!'],
+ ['син',['сину','сине','синю'],0,'Сину, синку.']]},
+s3d:{t:'mcq',k:'Тест',title:'Кому подарунок? Давальний відмінок',items:[
+ ['Миколай',['Миколаєві','Миколайові','Миколаеві'],0,'Після голосного — -єві.'],
+ ['батько',['батькові','батькеві','батьковові'],0,'Тверда група — -ові.'],
+ ['товариш',['товаришеві','товаришові','товаришєві'],0,'Мішана група — -еві.'],
+ ['учитель',['учителеві','учительові','учителові'],0,'М’яка група — -еві.'],
+ ['брат',['братові','братеві','братєві'],0,'Тверда група — -ові.'],
+ ['кінь',['коневі','коньові','кіневі'],0,'і → о, м’яка група: коневі.'],
+ ['Андрій',['Андрієві','Андрійові','Андріеві'],0,'Після голосного — -єві.']]},
+s3e:{t:'mcq',k:'Тест',title:'Родовий відмінок множини',items:[
+ ['друг',['друзів','другів','друг'],0,'г → з: друзів.'],
+ ['кінь',['коней','конів','кінів'],0,'Закінчення -ей.'],
+ ['гість',['гостей','гостів','гість'],0,'Закінчення -ей.'],
+ ['око',['очей','оків','ок'],0,'Закінчення -ей.'],
+ ['вікно',['вікон','вікнів','вікн'],0,'Середній рід — нульове закінчення.'],
+ ['завдання',['завдань','завданнів','завданей'],0,'Середній рід — нульове закінчення.'],
+ ['відро',['відер','відрів','відр'],0,'Нульове закінчення, з’являється е.'],
+ ['дощ',['дощів','дощей','дощ'],0,'Чоловічий рід — -ів.'],
+ ['село',['сіл','селів','сел'],0,'Нульове закінчення, е → і.'],
+ ['весілля',['весіль','весіллів','весілей'],0,'Нульове закінчення.']]},
+
+s4a:{t:'sort',why:['в кінці основи один приголосний після голосного','в кінці основи два приголосні','основа закінчується на губний приголосний або р'],k:'Гра-сортування',title:'Орудний відмінок: що робимо з -ю?',intro:'Подумай, яким буде слово в О. в.',bins:['Подвоюємо','Не подвоюємо','Ставимо апостроф'],items:[['ніч',0],['сіль',0],['тінь',0],['мідь',0],['мить',0],['осінь',0],['подорож',0],['піч',0],['радість',1],['повість',1],['честь',1],['жовч',1],['область',1],['любов',2],['кров',2],['верф',2],['матір',2]]},
+s4b:{t:'mcq',k:'Тест',title:'Обери правильну форму орудного відмінка',items:[
+ ['ніч',['ніччю','нічю','ночею'],0,'Один приголосний після голосного — подвоюємо.'],
+ ['сіль',['сіллю','сілью','сілю'],0,'Подвоюємо: сіллю.'],
+ ['радість',['радістю','радісттю','радістью'],0,'Два приголосні — без подвоєння.'],
+ ['любов',['любов’ю','любовю','любовв’ю'],0,'Після в — апостроф.'],
+ ['подорож',['подорожжю','подорожю','подорожею'],0,'Подвоюємо: подорожжю.'],
+ ['тінь',['тінню','тіню','тінью'],0,'Подвоюємо: тінню.'],
+ ['мати',['матір’ю','матірю','матер’ю'],0,'Після р — апостроф.'],
+ ['повість',['повістю','повісттю','повість’ю'],0,'Два приголосні — без подвоєння.'],
+ ['осінь',['осінню','осінью','осенню'],0,'Подвоюємо: осінню.'],
+ ['кров',['кров’ю','кровю','крові'],0,'Після в — апостроф.']]},
+s4c:{t:'sort',why:['це жіночий рід: кажемо «моя»','це чоловічий рід: кажемо «мій»'],k:'Гра-сортування',title:'Пастка! ІІІ відміна чи ІІ?',intro:'Перевір рід: скажи «моя» чи «мій»?',bins:['ІІІ відміна (жіночий рід)','ІІ відміна (чоловічий рід)'],items:[['тінь',0],['сіль',0],['ніч',0],['радість',0],['осінь',0],['подорож',0],['медаль',0],['гусінь',0],['біль',1],['степ',1],['тюль',1],['шампунь',1],['рояль',1]]},
+s4e:{t:'mcq',k:'Тест',title:'Множина та кличний відмінок',items:[
+ ['повість (Р. в. мн.)',['повістей','повістів','повість'],0,'-ей.'],
+ ['подорож (Р. в. мн.)',['подорожей','подорожів','подорож'],0,'-ей.'],
+ ['відповідь (Р. в. мн.)',['відповідей','відповідів','відповіть'],0,'-ей.'],
+ ['тінь (Р. в. мн.)',['тіней','тінів','тінь'],0,'-ей.'],
+ ['Любов (ім’я, Кл. в.)',['Любове','Любові','Любов'],0,'Кл. в. — -е: Любове Василівно.'],
+ ['ніч (Кл. в.)',['ноче','ночі','ніче'],0,'Кл. в. — -е, і → о: ноче.'],
+ ['мати (Р. в. мн.)',['матерів','матерей','матір'],0,'Особлива форма: матерів.']]},
+
+s5a:{t:'sort',why:['у Р. в. з’являється суфікс -ат-, -ят- або -ен-','суфіксів -ат-, -ят-, -ен- немає'],k:'Гра-сортування',title:'Хто з IV відміни?',intro:'Перевір через Р. в.: чи з’являється -ат-, -ят-, -ен-?',bins:['IV відміна','Інша відміна'],items:[['ягня',0],['лоша',0],['теля',0],['вовченя',0],['гусеня',0],['ім’я',0],['плем’я',0],['тім’я',0],['зайченя',0],['дівча',0],['зілля',1],['весілля',1],['знання',1],['листя',1],['буря',1],['земля',1],['Ілля',1],['подвір’я',1]]},
+s5b:{t:'mcq',k:'Тест',title:'Суфікс-детектор',intro:'Який суфікс з’являється при відмінюванні?',opts:['-ат-','-ят-','-ен-'],items:[['кошеня',1,'кошеняти'],['курча',0,'курчати'],['ім’я',2,'імені'],['лоша',0,'лошати'],['теля',1,'теляти'],['плем’я',2,'племені'],['ягня',1,'ягняти'],['дівча',0,'дівчати'],['тім’я',2,'тімені']]},
+s5c:{t:'mcq',k:'Тест',title:'Обери правильну форму',items:[
+ ['кошеня (Р. в.)',['кошеняти','кошені','кошеняті'],0,'-ят- + и.'],
+ ['теля (О. в.)',['телям','телятом','телятям'],0,'Суфікс зникає: телям.'],
+ ['ягня (М. в.)',['на ягняті','на ягні','на ягнятові'],0,'-ят- + і.'],
+ ['ім’я (О. в.)',['ім’ям і іменем — обидві правильні','лише іменем','лише ім’ям'],0,'Дві паралельні форми.'],
+ ['лоша (Д. в.)',['лошаті','лоші','лошатові'],0,'-ат- + і.'],
+ ['курча (Р. в. мн.)',['курчат','курчатів','курчей'],0,'Нульове закінчення.'],
+ ['ім’я (Н. в. мн.)',['імена','ім’я','імені'],0,'Імена.'],
+ ['ім’я (Р. в. мн.)',['імен','іменів','ім’їв'],0,'Нульове закінчення.'],
+ ['зайченя (Н. в. мн.)',['зайченята','зайчата','зайченя'],0,'Зайченята.']]},
+s5e:{t:'match',k:'Гра на пари',title:'Знайди пару: Н. в. — Р. в.',intro:'Сполучи слово з його формою родового відмінка.',pairs:[['кошеня','кошеняти'],['ім’я','імені'],['теля','теляти'],['курча','курчати'],['плем’я','племені'],['лоша','лошати']]},
+
+s6a:{t:'mcq',k:'Тест',title:'Утвори ім’я по батькові',items:[
+ ['Олексій → син',['Олексійович','Олексіович','Олексієвич'],0,'-йович.'],
+ ['Андрій → донька',['Андріївна','Андрійвна','Андріївна́'],0,'Після голосного — -ївна.'],
+ ['Василь → син',['Васильович','Василович','Василівич'],0,'-ьович.'],
+ ['Василь → донька',['Василівна','Васильвна','Васильовна'],0,'-івна.'],
+ ['Яків → син',['Якович','Яківович','Якивович'],0,'Виняток: Якович.'],
+ ['Ілля → син',['Ілліч','Іллович','Іллійович'],0,'Виняток: Ілліч.'],
+ ['Лука → син',['Лукич','Лукович','Лукаєвич'],0,'Виняток: Лукич.'],
+ ['Микола → донька',['Миколаївна','Миколаєвна','Миколаіївна'],0,'Миколаївна (також можна Миколівна).'],
+ ['Григорій → син',['Григорович','Григорійович','Григорієвич'],0,'Виняток: Григорович.'],
+ ['Олег → донька',['Олегівна','Олежівна','Олеговна'],0,'Олегівна.']]},
+s6b:{t:'mcq',k:'Тест',title:'Ввічливе звертання',intro:'Обери правильну форму звертання.',items:[
+ ['до Олега Андрійовича',['Олеже Андрійовичу','Олег Андрійович','Олеже Андрійовиче'],0,'Олеже (Олегу) Андрійовичу.'],
+ ['до Любові Василівни',['Любове Василівно','Любов Василівна','Любові Василівно'],0,'Любове Василівно.'],
+ ['до Якова Івановича',['Якове Івановичу','Яків Іванович','Якову Івановичу'],0,'Якове Івановичу.'],
+ ['до Ганни Петрівни',['Ганно Петрівно','Ганна Петрівна','Ганно Петрівна'],0,'Ганно Петрівно.'],
+ ['до Миколи Петровича',['Миколо Петровичу','Микола Петрович','Миколаю Петровичу'],0,'Миколо Петровичу.'],
+ ['до Марії Іванівни',['Маріє Іванівно','Марія Іванівна','Марію Іванівно'],0,'Маріє Іванівно.']]},
+s6c:{t:'blitz',k:'Гра на час',title:'Сніжна гонка: визнач відміну',intro:'За 60 секунд визнач відміну якомога більшої кількості слів. Подарунок — за 12 правильних відповідей і точність від 70%.',pool:[['зима',0],['сніг',1],['ніч',2],['кошеня',3],['Микола',0],['свято',1],['радість',2],['ягня',3],['пісня',0],['поле',1],['мати',2],['ім’я',3],['дідусь',1],['сестра',0],['подвір’я',1],['тінь',2],['теля',3],['суддя',0],['батько',1],['сіль',2],['курча',3],['свічка',0],['вечір',1],['осінь',2],['лоша',3],['зірка',0],['степ',1],['подорож',2],['плем’я',3],['Ілля',0],['біль',1],['повість',2],['дівча',3],['груша',0],['море',1],['піч',2],['зайченя',3],['площа',0],['зілля',1],['любов',2],['гусеня',3],['земля',0],['кінь',1],['мить',2]]},
+s6d:{t:'mcq',k:'Тест',title:'Знайди помилку',intro:'Обери форму, у якій є помилка.',items:[
+ ['Яка форма неправильна?',['на дорогі','у руці','мусі','на ялинці'],0,'Правильно: на дорозі.'],
+ ['Яка форма неправильна?',['статтей','мишей','суддів','пісень'],0,'Правильно: статей.'],
+ ['Яка форма неправильна?',['радісттю','ніччю','сіллю','любов’ю'],0,'Правильно: радістю.'],
+ ['Яка форма неправильна?',['Андріє!','Іване!','друже!','синку!'],0,'Правильно: Андрію!'],
+ ['Яка форма неправильна?',['лошатом','телям','кошеням','ім’ям'],0,'Правильно: лошам.'],
+ ['Яка форма неправильна?',['товаришові','Миколаєві','батькові','учителеві'],0,'Правильно: товаришеві.'],
+ ['Яка форма неправильна?',['ножу (Р. в.)','снігу','вітру','олівця'],0,'Правильно: ножа — предмет побуту.'],
+ ['Яка форма неправильна?',['Оксане!','бабусю!','Маріє!','сестро!'],0,'Правильно: Оксано!'],
+ ['Яка форма неправильна?',['гостів','вікон','завдань','коней'],0,'Правильно: гостей.'],
+ ['Яка форма неправильна?',['мідью','кров’ю','матір’ю','тінню'],0,'Правильно: міддю.']]},
+s6e:{t:'mcq',k:'Тест · 12 запитань',title:'Велика різдвяна перевірка',items:[
+ ['До якої відміни належить <b>суддя</b>?',['І','ІІ','ІІІ','IV'],0,'Закінчення -я, спільний рід — І відміна.'],
+ ['До якої відміни належить <b>знання</b>?',['ІІ','IV','І','ІІІ'],0,'Немає суфікса -ят-: знання — ІІ відміна.'],
+ ['У реченні «Колядники заспівали <b>господині</b>» виділене слово стоїть у…',['Д. в.','Р. в.','М. в.','Н. в.'],0,'заспівали кому? — Д. в.'],
+ ['Р. в. однини слова <b>листопад</b>:',['листопада','листопаду','листопаді'],0,'Назви місяців — -а.'],
+ ['Р. в. однини слова <b>Єгипет</b>:',['Єгипту','Єгипта','Єгипті'],0,'Назви країн — -у.'],
+ ['О. в. слова <b>річ</b>:',['річчю','річю','речею'],0,'Подвоюємо: річчю.'],
+ ['Кл. в. слова <b>козак</b>:',['козаче','козаку','козаке'],0,'к → ч.'],
+ ['О. в. слова <b>курча</b>:',['курчам','курчатом','курчою'],0,'Суфікс -ат- зникає.'],
+ ['Р. в. мн. слова <b>книжка</b>:',['книжок','книжків','книжкей'],0,'Нульове закінчення.'],
+ ['Який рядок містить лише слова ІІ відміни?',['батько, поле, біль','мати, поле, біль','теля, сонце, кінь','ніч, дуб, село'],0,'Мати — ІІІ, теля — IV, ніч — ІІІ.'],
+ ['Д. в. слова <b>Миколай</b>:',['Миколаєві','Миколайові','Миколаеві'],0,'Миколаєві (або Миколаю).'],
+ ['М. в. слова <b>свічка</b>:',['у свічці','у свічкі','у свічку'],0,'к → ц перед -і.']]},
+s2e:{t:'type',k:'Надрукуй слово',title:'Утвори форму слова',intro:'Надрукуй слово в потрібному відмінку. Прийменник писати не треба.',items:[
+ ['сестра → Д. в.: {}',['сестрі'],'Д. в. твердої групи — закінчення -і: сестрі.'],
+ ['книжка → М. в.: у {}',['книжці'],'Перед -і к змінюється на ц: у книжці.'],
+ ['вишня → О. в.: {}',['вишнею'],'М’яка група, О. в. — закінчення -ею.'],
+ ['дорога → Д. в.: {}',['дорозі'],'Перед -і г змінюється на з: дорозі.'],
+ ['задача → Р. в.: {}',['задачі'],'Мішана група, Р. в. — закінчення -і.'],
+ ['мрія → Д. в.: {}',['мрії'],'Основа на й: після голосного пишемо -ї.'],
+ ['зима → Зн. в.: {}',['зиму'],'Тверда група, Зн. в. — закінчення -у.'],
+ ['ялинка → О. в.: {}',['ялинкою'],'Тверда група, О. в. — закінчення -ою.']]},
+s2f:{t:'type',w:4,k:'Допиши закінчення',title:'Допиши закінчення',intro:'Надрукуй лише закінчення. У дужках підказано відмінок.',items:[
+ ['Подарунок для мам{} (Р. в.)',['и'],'Тверда група, Р. в. — -и: мами.'],
+ ['Лист прийшов від Марі{} (Р. в.)',['ї'],'Основа на й, після голосного — -ї: Марії.'],
+ ['Милуюся зим{} (О. в.)',['ою'],'Тверда група, О. в. — -ою: зимою.'],
+ ['Ми підійшли до криниц{} (Р. в.)',['і'],'М’яка група, Р. в. — -і: криниці.'],
+ ['Подякуй бабус{} (Д. в.)',['і'],'М’яка група, Д. в. — -і: бабусі.'],
+ ['Іграшка стоїть на полиц{} (М. в.)',['і'],'М’яка група, М. в. — -і: на полиці.'],
+ ['Розв’язую задач{} (Зн. в.)',['у'],'Мішана група, Зн. в. — -у: задачу.'],
+ ['Захоплююся пісн{} (О. в.)',['ею'],'М’яка група, О. в. — -ею: піснею.'],
+ ['Олен{}, ходімо колядувати! (Кл. в.)',['о'],'Тверда група, Кл. в. — -о: Олено.'],
+ ['Земл{}, ти вся в снігу! (Кл. в.)',['е'],'М’яка група, Кл. в. — -е: земле.'],
+ ['Ми сиділи біля груш{} (Р. в.)',['і'],'Мішана група, Р. в. — -і: груші.'],
+ ['Дівчинка тримає свічк{} (Зн. в.)',['у'],'Тверда група, Зн. в. — -у: свічку.']]},
+s2g:{t:'type',k:'Постав у потрібний відмінок',title:'Слово з дужок — у речення',intro:'Постав слово з дужок у правильну форму й надрукуй його.',items:[
+ ['Діти прикрасили {} (ялинка).',['ялинку'],'прикрасили що? — Зн. в.: ялинку.'],
+ ['На {} (ялинка) засвітилися вогники.',['ялинці'],'на чому? — М. в.; к → ц перед -і: на ялинці.'],
+ ['Подарунки лежали під {} (ялинка).',['ялинкою'],'під чим? — О. в.: під ялинкою.'],
+ ['Сніг лежав на {} (дорога).',['дорозі'],'на чому? — М. в.; г → з: на дорозі.'],
+ ['Мама подарувала {} (донька) ковзани.',['доньці'],'подарувала кому? — Д. в.; к → ц: доньці.'],
+ ['Котик грався зі {} (сніжинка).',['сніжинкою'],'з чим? — О. в.: зі сніжинкою.'],
+ ['Ми заспівали колядку {} (бабуся).',['бабусі'],'заспівали кому? — Д. в.: бабусі.'],
+ ['{} (Оксана), заспівай щедрівку!',['оксано'],'Звертання — Кл. в., тверда група: Оксано.'],
+ ['Над {} (хата) сяяла зоря.',['хатою'],'над чим? — О. в.: над хатою.'],
+ ['Святий Миколай не забув жодної {} (дитина).',['дитини'],'не забув чого? — Р. в.: дитини.']]},
+s2h:{t:'type',k:'Пошук помилок',title:'Знайди й виправ помилку',intro:'Виділене слово записано з помилкою. Надрукуй правильну форму.',items:[
+ ['Іграшка висить на <b>ялинкі</b>. → {}',['ялинці'],'Перед -і к змінюється на ц: на ялинці.'],
+ ['Сани мчать по <b>дорогі</b>. → {}',['дорозі'],'Перед -і г змінюється на з: по дорозі.'],
+ ['У <b>рукі</b> я тримаю свічку. → {}',['руці'],'Перед -і к змінюється на ц: у руці.'],
+ ['Дай спокій <b>мухі</b>. → {}',['мусі'],'Перед -і х змінюється на с: мусі.'],
+ ['Я прочитав кілька <b>статтей</b>. → {}',['статей'],'У Р. в. мн. подвоєння зникає: статей.'],
+ ['<b>Оксане</b>, ходи до нас! → {}',['оксано'],'Тверда група, Кл. в. — -о: Оксано.'],
+ ['<b>Соломію</b>, неси зірку! → {}',['соломіє'],'Після голосного в Кл. в. — -є: Соломіє.'],
+ ['Ми вивчили кілька <b>пісней</b>. → {}',['пісень'],'Р. в. мн. — нульове закінчення, з’являється е: пісень.'],
+ ['Ми милувалися <b>вишнєю</b>. → {}',['вишнею'],'Після приголосного н пишемо -ею: вишнею.']]},
+s2i:{t:'mcq',k:'Пошук помилок',title:'Де помилка?',intro:'Обери форму, у якій є помилка.',items:[
+ ['Знайди помилку:',['на дорогі','на ялинці','у руці','мусі'],0,'Правильно: на дорозі (г → з).'],
+ ['Знайди помилку:',['кілька статтей','кілька мишей','кілька пісень','кілька хат'],0,'Правильно: статей.'],
+ ['Знайди помилку:',['Земльо!','Олено!','Маріє!','бабусю!'],0,'Правильно: земле! (м’яка група — -е).'],
+ ['Знайди помилку:',['задачою','вишнею','мрією','зимою'],0,'Правильно: задачею (мішана група — -ею).'],
+ ['Знайди помилку:',['свічків','суддів','сімей','Шевченків'],0,'Правильно: свічок (нульове закінчення).'],
+ ['Знайди помилку:',['до задачи','до сестри','до Марії','до криниці'],0,'Правильно: до задачі (мішана група — -і).'],
+ ['Знайди помилку:',['на книжкі','на полиці','на дорозі','на ріці'],0,'Правильно: на книжці (к → ц).'],
+ ['Знайди помилку:',['хатьми','слізьми','свиньми','сльозами'],0,'Правильно: хатами. Форма на -ми буває лише в окремих словах.']]},
+s2j:{t:'mcq',k:'Тест · 12 запитань',title:'Тест: І відміна',items:[
+ ['До якої групи належить слово <b>площа</b>?',['мішаної','твердої','м’якої'],0,'Основа закінчується на шиплячий щ — мішана група.'],
+ ['Яке слово <b>не</b> належить до І відміни?',['батько','Микола','суддя','пісня'],0,'Батько — чоловічий рід на -о, це ІІ відміна.'],
+ ['Д. в. слова <b>нога</b>:',['нозі','ногі','ногу'],0,'Перед -і г змінюється на з.'],
+ ['О. в. слова <b>мрія</b>:',['мрією','мріею','мріїю'],0,'Після голосного — -єю.'],
+ ['Кл. в. слова <b>доня</b>:',['доню','доне','доньо'],0,'Пестливе слово — -ю.'],
+ ['Р. в. мн. слова <b>стаття</b>:',['статей','статтей','статтів'],0,'Закінчення -ей, подвоєння зникає.'],
+ ['У реченні «Бабуся пригостила нас <b>кашею</b>» виділене слово стоїть у…',['О. в.','Д. в.','Зн. в.'],0,'пригостила чим? — О. в.'],
+ ['Р. в. мн. слова <b>суддя</b>:',['суддів','суддей','суддь'],0,'Іменники чоловічого роду — -ів.'],
+ ['Кл. в. слова <b>Ілля</b>:',['Ілле','Іллю','Ілля'],0,'М’яка група — -е.'],
+ ['Яке закінчення має Р. в. однини твердої групи?',['-и','-і','-ї'],0,'парти, зими, сестри.'],
+ ['М. в. слова <b>свічка</b>:',['на свічці','на свічкі','на свічку'],0,'к → ц перед -і.'],
+ ['О. в. мн. слова <b>сльоза</b>:',['слізьми і сльозами','лише сльозьми','лише слізами'],0,'Можливі обидві форми: слізьми і сльозами.']]},
+
+s3f:{t:'type',k:'Надрукуй слово',title:'Утвори форму слова',intro:'Надрукуй слово в потрібному відмінку. Прийменник писати не треба.',items:[
+ ['дід → Кл. в.: {}',['діду'],'Як тату, сину — закінчення -у: діду.'],
+ ['Олександр → Д. в.: {}',['олександрові','олександру'],'Назви людей частіше мають -ові: Олександрові (можна й Олександру).'],
+ ['сніг → Р. в.: {}',['снігу'],'Явище природи — -у: снігу.'],
+ ['село → М. в.: у {}',['селі'],'Середній рід, М. в. — -і: у селі.'],
+ ['кінь → О. в.: {}',['конем'],'М’яка група — -ем; і змінюється на о: конем.'],
+ ['ніж → О. в.: {}',['ножем'],'Мішана група — -ем; і → о: ножем.'],
+ ['море → О. в.: {}',['морем'],'М’яка група середнього роду — -ем.'],
+ ['край → Р. в.: {}',['краю'],'Назва простору — -ю: краю.'],
+ ['ніж → Р. в.: {}',['ножа'],'Предмет побуту — -а: ножа.'],
+ ['вітер → Р. в.: {}',['вітру'],'Явище природи — -у; е випадає: вітру.']]},
+s3g:{t:'type',w:4,k:'Допиши закінчення',title:'Допиши закінчення',intro:'Надрукуй лише закінчення. У дужках підказано відмінок.',items:[
+ ['На вулиці немає сніг{} (Р. в.)',['у'],'Явище природи — -у: снігу.'],
+ ['Перший день грудн{} (Р. в.)',['я'],'Назва місяця — -я: грудня.'],
+ ['Чекаємо на прихід Микола{} (Р. в.)',['я'],'Назва істоти — -я: Миколая.'],
+ ['Подаруй книжку брат{} (Д. в.)',['ові','у'],'Назви людей — -ові: братові (можна й брату).'],
+ ['Ми пишаємося учител{} (О. в.)',['ем'],'М’яка група, О. в. — -ем: учителем.'],
+ ['Знайшли шишку біля дуб{} (Р. в.)',['а'],'Назва дерева — -а: дуба.'],
+ ['Ми гуляли вулицями Києв{} (Р. в.)',['а'],'Місто з суфіксом -ів (-єв-) — -а: Києва.'],
+ ['Чай із цукр{} (О. в.)',['ом'],'Тверда група, О. в. — -ом: цукром.'],
+ ['Ялинка стоїть біля будинк{} (Р. в.)',['у'],'Назва споруди — -у: будинку.'],
+ ['Син{}, ходи вечеряти! (Кл. в.)',['у'],'Як тату, діду — -у: сину.'],
+ ['Андрі{}, з Різдвом! (Кл. в.)',['ю'],'М’яка група — -ю: Андрію.'],
+ ['Петр{}, заколядуй! (Кл. в.)',['е'],'Тверда група — -е: Петре.']]},
+s3h:{t:'type',k:'Постав у потрібний відмінок',title:'Слово з дужок — у речення',intro:'Постав слово з дужок у правильну форму й надрукуй його.',items:[
+ ['Діти чекали на {} (Миколай).',['миколая'],'чекали на кого? — Зн. в. У назвах істот він має форму Р. в.: Миколая.'],
+ ['Ми подякували {} (Миколай).',['миколаєві','миколаю'],'подякували кому? — Д. в.: Миколаєві (Миколаю).'],
+ ['На {} (дуб) сидить снігур.',['дубі','дубові'],'на чому? — М. в.: на дубі (дубові).'],
+ ['Сьогодні немає {} (мороз).',['морозу'],'Явище природи — -у: морозу.'],
+ ['Хлопчик прийшов із {} (батько).',['батьком'],'з ким? — О. в.: батьком.'],
+ ['{} (друг), допоможи мені!',['друже'],'Кл. в.: г змінюється на ж — друже.'],
+ ['Тарілка гарячого {} (борщ).',['борщу'],'Назва страви-речовини — -у: борщу.'],
+ ['Ми пишемо листа {} (учитель).',['учителеві','учителю'],'кому? — Д. в.: учителеві (учителю).'],
+ ['Біля {} (вокзал) стоїть ялинка.',['вокзалу'],'Назва споруди — -у: вокзалу.'],
+ ['Святий Миколай приїхав до {} (Київ).',['києва'],'Назви міст на -ів — -а: Києва.']]},
+s3i:{t:'type',k:'Пошук помилок',title:'Знайди й виправ помилку',intro:'Виділене слово записано з помилкою. Надрукуй правильну форму.',items:[
+ ['На вулиці немає <b>сніга</b>. → {}',['снігу'],'Явище природи — -у.'],
+ ['Лезо <b>ножу</b> дуже гостре. → {}',['ножа'],'Предмет побуту — -а.'],
+ ['<b>Петро</b>, ходи сюди! → {}',['петре'],'Звертання — Кл. в.: Петре.'],
+ ['Я купив подарунок <b>товаришові</b>. → {}',['товаришеві'],'Мішана група — -еві.'],
+ ['Ми запросили багато <b>гостів</b>. → {}',['гостей'],'Р. в. мн. — -ей: гостей.'],
+ ['Ми виконали кілька <b>завданнів</b>. → {}',['завдань'],'Середній рід — нульове закінчення: завдань.'],
+ ['<b>Андріє</b>, привіт! → {}',['андрію'],'М’яка група, Кл. в. — -ю.'],
+ ['У стайні стояло кілька <b>конів</b>. → {}',['коней'],'Р. в. мн. — -ей: коней.'],
+ ['Перший день <b>грудню</b>. → {}',['грудня'],'Назви місяців — -я.']]},
+s3j:{t:'mcq',k:'Тест · 12 запитань',title:'Тест: ІІ відміна',items:[
+ ['Яке слово належить до мішаної групи?',['школяр','лікар','абажур','край'],0,'-яр з наголосом на закінченні — мішана група.'],
+ ['Р. в. слова <b>комп’ютер</b>:',['комп’ютера','комп’ютеру','комп’ютері'],0,'Назва техніки — -а.'],
+ ['Р. в. слова <b>успіх</b>:',['успіху','успіха','успісі'],0,'Абстрактне поняття — -у.'],
+ ['Д. в. слова <b>Петро</b>:',['Петрові','Петреві','Петровові'],0,'Тверда група — -ові.'],
+ ['Кл. в. слова <b>читач</b>:',['читачу','читаче','читачю'],0,'Мішана група — -у.'],
+ ['Р. в. мн. слова <b>око</b>:',['очей','оків','ок'],0,'Особливе слово — -ей.'],
+ ['М. в. мн. слова <b>обличчя</b>:',['на обличчях','на обличчах','на обличчіх'],0,'М’яка група — -ях.'],
+ ['Яке слово <b>не</b> з ІІ відміни?',['кошеня','батько','поле','сонце'],0,'Кошеня — IV відміна (кошеняти).'],
+ ['Р. в. слова <b>Тернопіль</b>:',['Тернополя','Тернополю','Тернопіля'],0,'Міста на -піль — -я; і → о.'],
+ ['Кл. в. слова <b>пісняр</b>:',['пісняре','піснярю','пісняру'],0,'Мішана група на -яр — -е.'],
+ ['О. в. слова <b>товариш</b>:',['товаришем','товаришом','товаришєм'],0,'Мішана група — -ем.'],
+ ['Р. в. мн. слова <b>вікно</b>:',['вікон','вікнів','вікн'],0,'Середній рід — нульове закінчення, з’являється о.']]},
+
+s4d:{t:'type',k:'Надрукуй слово',title:'Утвори форму слова',intro:'Надрукуй слово в потрібному відмінку. Прийменник писати не треба.',items:[
+ ['ніч → Р. в.: {}',['ночі'],'Закінчення -і; і змінюється на о: ночі.'],
+ ['піч → О. в.: {}',['піччю'],'Один приголосний після голосного — подвоюємо: піччю.'],
+ ['сіль → Д. в.: {}',['солі'],'Закінчення -і; і → о: солі.'],
+ ['мати → Р. в.: {}',['матері'],'Особливе слово: матері.'],
+ ['мати → Зн. в.: {}',['матір'],'Особлива форма Зн. в.: матір.'],
+ ['осінь → О. в.: {}',['осінню'],'Один приголосний н — подвоюємо: осінню.'],
+ ['радість → Кл. в.: {}',['радосте'],'Кл. в. — -е; і → о: радосте.'],
+ ['ніч → Р. в. множини: {}',['ночей'],'Р. в. мн. — -ей: ночей.'],
+ ['любов → О. в.: {}',['любов’ю'],'Після губного в — апостроф: любов’ю.']]},
+s4f:{t:'type',w:4,k:'Допиши закінчення',title:'Допиши закінчення',intro:'Надрукуй лише закінчення (якщо треба — разом із подвоєною буквою чи апострофом).',items:[
+ ['Не видно тін{} (Р. в.)',['і'],'Р. в. — -і: тіні.'],
+ ['Додай дрібку сол{} (Р. в.)',['і'],'Р. в. — -і: солі.'],
+ ['Серце сповнилося радіст{} (О. в.)',['ю'],'Два приголосні — без подвоєння: радістю.'],
+ ['Милуюся зимовою ніч{} (О. в., з подвоєнням)',['чю'],'Подвоюємо ч: ніччю.'],
+ ['Миколай дивиться з любов{} (О. в.)',['’ю'],'Після в — апостроф: любов’ю.'],
+ ['Розкажи про свою подорож{} (М. в.: у …)',['і'],'М. в. — -і: у подорожі.'],
+ ['Подякуй матер{} (Д. в.)',['і'],'Д. в. — -і: матері.'],
+ ['Ой ноч{}, тиха й ясна! (Кл. в.)',['е'],'Кл. в. — -е: ноче.'],
+ ['Багато радост{} (Р. в. мн.)',['ей'],'Р. в. мн. — -ей: радостей.'],
+ ['Тепло від печ{} (Р. в.)',['і'],'Р. в. — -і; і → е: печі.'],
+ ['Попрощалися з осін{} (О. в., з подвоєнням)',['ню'],'Подвоюємо н: осінню.'],
+ ['Розмовляю з матір{} (О. в.)',['’ю'],'Після р — апостроф: матір’ю.']]},
+s4g:{t:'type',k:'Постав у потрібний відмінок',title:'Слово з дужок — у речення',intro:'Постав слово з дужок у правильну форму й надрукуй його.',items:[
+ ['Дідусь сидів біля {} (піч).',['печі'],'біля чого? — Р. в.; і → е: печі.'],
+ ['Двір укрився синьою {} (тінь).',['тінню'],'чим? — О. в.; подвоюємо: тінню.'],
+ ['Огірки посипали {} (сіль).',['сіллю'],'чим? — О. в.; подвоюємо: сіллю.'],
+ ['Не було кінця {} (радість).',['радості'],'кінця чого? — Р. в.: радості.'],
+ ['Ми говорили з {} (мати).',['матір’ю'],'з ким? — О. в.: матір’ю.'],
+ ['Подарунок для {} (мати).',['матері'],'для кого? — Р. в.: матері.'],
+ ['Різдвяної {} (ніч) сяяли зорі.',['ночі'],'якої пори? — Р. в.: ночі.'],
+ ['Він дорожить своєю {} (честь).',['честю'],'чим? — О. в.; два приголосні — без подвоєння: честю.'],
+ ['Багато {} (ніч) ми чекали свята.',['ночей'],'багато чого? — Р. в. мн.: ночей.'],
+ ['{} (Радість), не покидай нас!',['радосте'],'Звертання — Кл. в.: радосте.']]},
+s4h:{t:'type',k:'Пошук помилок',title:'Знайди й виправ помилку',intro:'Виділене слово записано з помилкою. Надрукуй правильну форму.',items:[
+ ['Ми милувалися зимовою <b>нічю</b>. → {}',['ніччю'],'Один приголосний після голосного — подвоюємо.'],
+ ['Серце сповнилося <b>радісттю</b>. → {}',['радістю'],'Два приголосні — подвоєння немає.'],
+ ['Мама посипала хліб <b>сілю</b>. → {}',['сіллю'],'Подвоюємо л: сіллю.'],
+ ['Миколай дивився з <b>любовю</b>. → {}',['любов’ю'],'Після в — апостроф.'],
+ ['Розмовляю з <b>матірю</b>. → {}',['матір’ю'],'Після р — апостроф.'],
+ ['Біля <b>пічі</b> тепло. → {}',['печі'],'і змінюється на е: печі.'],
+ ['Багато <b>ночів</b> чекали свята. → {}',['ночей'],'Р. в. мн. — -ей.'],
+ ['Попрощалися з <b>осеню</b>. → {}',['осінню'],'О. в. — подвоєння й і в корені: осінню.'],
+ ['Учні прочитали кілька <b>повістів</b>. → {}',['повістей'],'Р. в. мн. — -ей.']]},
+s4i:{t:'mcq',k:'Пошук помилок',title:'Де помилка?',intro:'Обери форму, у якій є помилка.',items:[
+ ['Знайди помилку:',['мідью','ніччю','тінню','радістю'],0,'Правильно: міддю (подвоєння).'],
+ ['Знайди помилку:',['верфью','кров’ю','любов’ю','матір’ю'],0,'Правильно: верф’ю (після ф — апостроф).'],
+ ['Знайди помилку:',['повістів','ночей','радостей','тіней'],0,'Правильно: повістей.'],
+ ['Знайди помилку:',['осіні','печі','солі','ночі'],0,'Правильно: осені (і → е).'],
+ ['Знайди помилку:',['матері! (звертання)','Любове!','ноче!','радосте!'],0,'Кл. в. слова мати — мати!'],
+ ['Знайди помилку:',['областтю','честю','жовчю','повістю'],0,'Правильно: областю (два приголосні — без подвоєння).'],
+ ['Знайди помилку:',['біла тюль','широкий степ','сильний біль','глибока ніч'],0,'Тюль — чоловічого роду: білий тюль.'],
+ ['Знайди помилку:',['миттью','осінню','сіллю','подорожжю'],0,'Правильно: миттю.']]},
+s4j:{t:'mcq',k:'Тест · 12 запитань',title:'Тест: ІІІ відміна',items:[
+ ['Яке слово належить до ІІІ відміни?',['мідь','біль','степ','рояль'],0,'Мідь — жіночого роду (моя мідь). Інші — чоловічого.'],
+ ['О. в. слова <b>подорож</b>:',['подорожжю','подорожю','подорожею'],0,'Один приголосний після голосного — подвоюємо.'],
+ ['Р. в. слова <b>мати</b>:',['матері','мати','матір'],0,'Особливе слово: матері.'],
+ ['Зн. в. слова <b>мати</b>:',['матір','матері','мати'],0,'Бачу матір.'],
+ ['О. в. слова <b>верф</b>:',['верф’ю','верфю','верффю'],0,'Після губного ф — апостроф.'],
+ ['Р. в. мн. слова <b>відповідь</b>:',['відповідей','відповідів','відповідь'],0,'ІІІ відміна — -ей.'],
+ ['Р. в. слова <b>осінь</b>:',['осені','осіні','осінню'],0,'і → е у відкритому складі.'],
+ ['Кл. в. слова <b>радість</b>:',['радосте','радості','радість'],0,'Кл. в. — -е; і → о.'],
+ ['Чому в слові <b>радістю</b> немає подвоєння?',['в кінці основи два приголосні','бо це жіночий рід','бо є апостроф'],0,'Подвоюємо лише один приголосний після голосного.'],
+ ['Чому <b>любов’ю</b> пишемо з апострофом?',['після губного в','бо слово ІІІ відміни','бо наголос на закінченні'],0,'Після б, п, в, м, ф і р перед -ю ставимо апостроф.'],
+ ['М. в. слова <b>ніч</b>:',['у ночі','у ніччю','у нічі'],0,'М. в. — -і; і → о.'],
+ ['Р. в. мн. слова <b>мати</b>:',['матерів','матерей','матір'],0,'Особлива форма: матерів.']]},
+
+s5d:{t:'type',k:'Надрукуй слово',title:'Утвори форму слова',intro:'Надрукуй слово в потрібному відмінку. Прийменник писати не треба.',items:[
+ ['кошеня → Р. в.: {}',['кошеняти'],'З’являється суфікс -ят- і закінчення -и.'],
+ ['лоша → О. в.: {}',['лошам'],'В О. в. суфікс -ат- зникає: лошам.'],
+ ['ім’я → Р. в.: {}',['імені','ім’я'],'Суфікс -ен- і закінчення -і: імені (або ім’я).'],
+ ['теля → М. в.: на {}',['теляті'],'Суфікс -ят- і закінчення -і: на теляті.'],
+ ['курча → Н. в. множини: {}',['курчата'],'У множині суфікс -ат- зберігається: курчата.'],
+ ['гусеня → Д. в.: {}',['гусеняті'],'Суфікс -ят- і закінчення -і: гусеняті.']]},
+s5f:{t:'type',w:4,k:'Допиши закінчення',title:'Допиши суфікс і закінчення',intro:'Надрукуй пропущену частину слова.',items:[
+ ['Шерсть кошеня{} (Р. в.)',['ти'],'-ят- + -и: кошеняти.'],
+ ['Дай молока теля{} (Д. в.)',['ті'],'-ят- + -і: теляті.'],
+ ['Пишаюся своїм ім{} (О. в.)',['’ям','енем'],'Дві форми: ім’ям і іменем.'],
+ ['Немає курча{} (Р. в.)',['ти'],'-ат- + -и: курчати.'],
+ ['На ягня{} біла шерсть (М. в.)',['ті'],'-ят- + -і: на ягняті.'],
+ ['Діти гралися з лош{} (О. в.)',['ам'],'Суфікс зникає: лошам.'],
+ ['Багато курча{} (Р. в. мн.)',['т'],'Нульове закінчення: курчат.'],
+ ['Гуска веде гусеня{} (Зн. мн.)',['т'],'У назвах істот Зн. в. мн. = Р. в.: гусенят.'],
+ ['Записали всі ім{} (Зн. мн.)',['ена'],'Множина: імена.'],
+ ['Біля зайченя{} (Р. в.)',['ти'],'-ят- + -и: зайченяти.'],
+ ['Синець на тім{} (М. в.)',['ені'],'-ен- + -і: на тімені.'],
+ ['Кошеня{} гралися (Н. в. мн.)',['та'],'Множина: кошенята.']]},
+s5g:{t:'type',k:'Постав у потрібний відмінок',title:'Слово з дужок — у речення',intro:'Постав слово з дужок у правильну форму й надрукуй його.',items:[
+ ['Діти годували {} (теля).',['теля'],'годували кого? — Зн. в. В однині він такий самий, як Н. в.: теля.'],
+ ['Ми підійшли до {} (лоша).',['лошати'],'до кого? — Р. в.: лошати.'],
+ ['Бабуся дала молока {} (кошеня).',['кошеняті'],'кому? — Д. в.: кошеняті.'],
+ ['Хлопчик бавився з {} (цуценя).',['цуценям'],'з ким? — О. в., суфікс зникає: цуценям.'],
+ ['Курка ходила з {} (курча, мн.).',['курчатами'],'з ким? — О. в. мн.: курчатами.'],
+ ['Учні записали свої {} (ім’я, мн.).',['імена'],'що? — Зн. в. мн.: імена.'],
+ ['На {} (ягня) був червоний бантик.',['ягняті'],'на кому? — М. в.: на ягняті.'],
+ ['У лісі не було жодного {} (вовченя).',['вовченяти'],'не було кого? — Р. в.: вовченяти.'],
+ ['Кицьку назвали гарним {} (ім’я).',['ім’ям','іменем'],'чим? — О. в.: ім’ям (іменем).'],
+ ['Ми бачили багато {} (зайченя).',['зайченят'],'багато кого? — Р. в. мн.: зайченят.']]},
+s5h:{t:'type',k:'Пошук помилок',title:'Знайди й виправ помилку',intro:'Виділене слово записано з помилкою. Надрукуй правильну форму.',items:[
+ ['Дівчинка гралася з <b>кошенятом</b>. → {}',['кошеням'],'В О. в. суфікс -ят- зникає.'],
+ ['Біля <b>лоші</b> стояла кобила. → {}',['лошати'],'Р. в.: -ат- + -и.'],
+ ['Ми записали багато <b>іменів</b>. → {}',['імен'],'Р. в. мн. — нульове закінчення.'],
+ ['Дали молока <b>телятові</b>. → {}',['теляті'],'Д. в.: -ят- + -і.'],
+ ['На <b>ягні</b> був бантик. → {}',['ягняті'],'М. в.: -ят- + -і.'],
+ ['У дворі немає жодного <b>курчата</b>. → {}',['курчати'],'Р. в. однини: курчати.'],
+ ['Гуска веде <b>гусенятів</b>. → {}',['гусенят'],'Р. в. мн. — нульове закінчення.'],
+ ['Подарунок для <b>дівчаті</b>. → {}',['дівчати'],'для кого? — Р. в.: дівчати.']]},
+s5i:{t:'mcq',k:'Пошук помилок',title:'Де помилка?',intro:'Обери варіант із помилкою.',items:[
+ ['Знайди помилку:',['курчатом','телям','кошеням','лошам'],0,'Правильно: курчам.'],
+ ['Знайди помилку:',['лоші (Р. в.)','кошеняти','теляти','ягняти'],0,'Правильно: лошати.'],
+ ['Знайди помилку:',['кошенятів','імен','курчат','телят'],0,'Правильно: кошенят.'],
+ ['Знайди помилку:',['ім’ї (Р. в.)','імені','ім’ям','іменем'],0,'Р. в.: імені або ім’я.'],
+ ['Знайди помилку:',['на лоші','на ягняті','на теляті','на кошеняті'],0,'Правильно: на лошаті.'],
+ ['Яке слово помилково записали до IV відміни?',['подвір’я','ягня','лоша','кошеня'],0,'Подвір’я — ІІ відміна, суфіксів немає.'],
+ ['Яке твердження неправильне?',['сім’я (родина) — IV відміна','сім’я (насіння) — IV відміна','ім’я — IV відміна','зілля — ІІ відміна'],0,'Сім’я (родина) — жіночий рід, І відміна.'],
+ ['Знайди помилку:',['лошатята','курчата','кошенята','імена'],0,'Правильно: лошата.']]},
+s5j:{t:'mcq',k:'Тест · 12 запитань',title:'Тест: IV відміна',items:[
+ ['Які суфікси з’являються в IV відміні?',['-ат-, -ят-, -ен-','-ок-, -ик-','-ець-, -ин-'],0,'Саме -ат-, -ят-, -ен-.'],
+ ['Якого роду іменники IV відміни?',['середнього','жіночого','чоловічого'],0,'Усі — середнього роду.'],
+ ['Р. в. слова <b>тім’я</b>:',['тімені (тім’я)','тім’ї','тімя'],0,'-ен- + -і, або форма тім’я.'],
+ ['О. в. слова <b>курча</b>:',['курчам','курчатом','курчою'],0,'Суфікс зникає.'],
+ ['Кл. в. слова <b>кошеня</b>:',['кошеня','кошеняте','кошенятю'],0,'Кл. в. = Н. в.'],
+ ['Р. в. мн. слова <b>теля</b>:',['телят','телятів','телей'],0,'Нульове закінчення.'],
+ ['Яке слово з IV відміни?',['плем’я','подвір’я','листя','буря'],0,'Плем’я — племені.'],
+ ['Д. в. слова <b>дівча</b>:',['дівчаті','дівчі','дівчатові'],0,'-ат- + -і.'],
+ ['Яке слово з І відміни?',['сім’я (родина)','сім’я (насіння)','ім’я','тім’я'],0,'Родина — жіночий рід.'],
+ ['Н. в. мн. слова <b>лоша</b>:',['лошата','лоші','лошатя'],0,'Лошата.'],
+ ['О. в. мн. слова <b>ягня</b>:',['ягнятами','ягнями','ягнятьми'],0,'У множині суфікс зберігається.'],
+ ['М. в. слова <b>ім’я</b>:',['в імені','в ім’ї','в ім’ю'],0,'-ен- + -і.']]},
+
+s6f:{t:'type',w:4,k:'Допиши закінчення',title:'Допиши закінчення: усі відміни',intro:'Надрукуй закінчення. У дужках — відмінок.',items:[
+ ['Немає сніг{} (Р. в.)',['у'],'ІІ відміна, явище природи — -у.'],
+ ['Кульки на ялинц{} (М. в.)',['і'],'І відміна, М. в. — -і.'],
+ ['Милуюся ніч{} (О. в., з подвоєнням)',['чю'],'ІІІ відміна: ніччю.'],
+ ['Немає курча{} (Р. в.)',['ти'],'IV відміна: курчати.'],
+ ['Подаруй сестр{} (Д. в.)',['і'],'І відміна, Д. в. — -і.'],
+ ['Гуляю з товариш{} (О. в.)',['ем'],'ІІ відміна, мішана група — -ем.'],
+ ['Багато радост{} (Р. в. мн.)',['ей'],'ІІІ відміна — -ей.'],
+ ['Петр{}! (Кл. в.)',['е'],'ІІ відміна, тверда група — -е.'],
+ ['Подяка матер{} (Д. в.)',['і'],'ІІІ відміна: матері.'],
+ ['Поруч із вокзал{} (О. в.)',['ом'],'ІІ відміна, тверда група — -ом.'],
+ ['Розв’язую задач{} (Зн. в.)',['у'],'І відміна, мішана група — -у.'],
+ ['Дякуємо Миколаєв{} (Д. в.)',['і'],'ІІ відміна: Миколаєві.']]},
+s6g:{t:'type',k:'Постав у потрібний відмінок',title:'Слово з дужок — у речення',intro:'Постав слово з дужок у правильну форму й надрукуй його.',items:[
+ ['Святий Миколай приніс подарунки {} (діти).',['дітям'],'кому? — Д. в. мн.: дітям.'],
+ ['До {} (свято) залишився тиждень.',['свята'],'до чого? — Р. в.: свята.'],
+ ['Ми їхали на {} (сани).',['санях'],'на чому? — М. в.: на санях.'],
+ ['Хата сяяла {} (радість).',['радістю'],'чим? — О. в.: радістю.'],
+ ['{} (Миколай), дякуємо!',['миколаю'],'Звертання — Кл. в.: Миколаю.'],
+ ['Різдвяної {} (ніч) падав сніг.',['ночі'],'Р. в.: ночі.'],
+ ['Ми колядували {} (сусіди).',['сусідам'],'кому? — Д. в. мн.: сусідам.'],
+ ['Діти кружляли біля {} (ялинка).',['ялинки'],'біля чого? — Р. в.: ялинки.'],
+ ['Пастух ніс на руках {} (ягня).',['ягня'],'ніс кого? — Зн. в. = Н. в.: ягня.'],
+ ['Ми милувалися ранковою {} (зоря).',['зорею'],'чим? — О. в., м’яка група: зорею.']]},
+s6h:{t:'type',k:'Пошук помилок',title:'Знайди й виправ помилку',intro:'Виділене слово записано з помилкою. Надрукуй правильну форму.',items:[
+ ['Іграшка висить на <b>гілкі</b>. → {}',['гілці'],'І відміна: к → ц перед -і.'],
+ ['Сьогодні немає <b>вітра</b>. → {}',['вітру'],'Явище природи — -у.'],
+ ['Подаруй книжку <b>Миколайові</b>. → {}',['миколаєві'],'Після голосного — -єві.'],
+ ['Мама посипала <b>сілю</b>. → {}',['сіллю'],'ІІІ відміна: подвоєння.'],
+ ['Біля <b>теляті</b> стоїть корова. → {}',['теляти'],'Р. в.: -ят- + -и.'],
+ ['<b>Друг</b>, заходь! → {}',['друже'],'Кл. в.: друже.'],
+ ['На столі кілька <b>свічків</b>. → {}',['свічок'],'Р. в. мн. — нульове закінчення.'],
+ ['Лезо <b>ножу</b> гостре. → {}',['ножа'],'Предмет побуту — -а.'],
+ ['Із <b>очів</b> покотилися сльози. → {}',['очей'],'Р. в. мн. — -ей.']]},
+s6i:{t:'type',k:'Надрукуй слово',title:'Утвори ім’я по батькові',intro:'Надрукуй ім’я по батькові.',items:[
+ ['Син Петра — Іван {}',['петрович'],'Суфікс -ович.'],
+ ['Донька Петра — Олена {}',['петрівна'],'Суфікс -івн(а).'],
+ ['Син Андрія — Тарас {}',['андрійович'],'Після голосного — -йович.'],
+ ['Донька Андрія — Ганна {}',['андріївна'],'Після голосного — -ївна.'],
+ ['Син Василя — Олег {}',['васильович'],'-ьович.'],
+ ['Донька Василя — Марія {}',['василівна'],'-івна.'],
+ ['Син Іллі — Петро {}',['ілліч'],'Виняток: Ілліч.'],
+ ['Донька Миколи — Оксана {}',['миколаївна','миколівна'],'Миколаївна (або Миколівна).'],
+ ['Син Якова — Іван {}',['якович'],'Виняток: Якович.'],
+ ['Донька Олексія — Ірина {}',['олексіївна'],'Після голосного — -ївна.']]},
+s6j:{t:'mcq',k:'Тест',title:'Визнач відміну й відмінок',intro:'Визнач відміну й відмінок виділеного слова.',items:[
+ ['Ми прикрасили хату <b>гірляндою</b>.',['І відм., О. в.','ІІ відм., О. в.','І відм., Д. в.'],0,'Гірлянда — ж. р. на -а; прикрасили чим? — О. в.'],
+ ['Біля <b>ялинки</b> стояли санчата.',['І відм., Р. в.','І відм., Н. в.','ІІ відм., Р. в.'],0,'біля чого? — Р. в.'],
+ ['Святий Миколай подарував <b>лоша</b>.',['IV відм., Зн. в.','IV відм., Н. в.','ІІ відм., Зн. в.'],0,'лоша — лошати; подарував кого? — Зн. в.'],
+ ['Хлопці гралися у <b>снігу</b>.',['ІІ відм., М. в.','ІІ відм., Р. в.','ІІ відм., Д. в.'],0,'у чому? — М. в.'],
+ ['Ми чекали <b>ночі</b>.',['ІІІ відм., Р. в.','ІІІ відм., Д. в.','І відм., Р. в.'],0,'чекали чого? — Р. в.'],
+ ['Колядники подякували <b>господареві</b>.',['ІІ відм., Д. в.','ІІ відм., М. в.','І відм., Д. в.'],0,'кому? — Д. в.'],
+ ['<b>Маріє</b>, заспівай!',['І відм., Кл. в.','ІІ відм., Кл. в.','І відм., Н. в.'],0,'Звертання — Кл. в.'],
+ ['<b>Мати</b> пекла пиріжки.',['ІІІ відм., Н. в.','І відм., Н. в.','IV відм., Н. в.'],0,'Мати — ІІІ відміна; хто? — Н. в.'],
+ ['Діти милувалися <b>кошеням</b>.',['IV відм., О. в.','ІІ відм., О. в.','IV відм., Д. в.'],0,'ким? — О. в.'],
+ ['Дідусь розповів про свою <b>подорож</b>.',['ІІІ відм., Зн. в.','ІІІ відм., Н. в.','ІІ відм., Зн. в.'],0,'про що? — Зн. в.']]}
+};
+
+/* ---------- СТАН ---------- */
+const KEY='vidminky-mykolai-v1';
+let S={done:{},gifts:[]};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.done&&Array.isArray(r.gifts))S=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=(s,r=document)=>r.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/́/g,'').replace(/[ʼ'`´‘]/g,'’').replace(/^\s*(на|у|в|по)\s+/,'').replace(/\s+/g,' ').trim().replace(/^[-–—]\s*/,'');
+const passed=id=>(S.done[id]||0)>=.7;
+
+/* ---------- ПОДАРУНКИ ---------- */
+const modal=$('#modal');
+function showModal(title,text,gid){$('#mt').textContent=title;$('#mx').textContent=text;$('#mg use').setAttribute('href','#'+(gid||'g5'));modal.hidden=false;$('#mclose').focus()}
+$('#mclose').addEventListener('click',()=>{modal.hidden=true});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
+
+function finish(id,score,detail){
+ const was=passed(id);
+ S.done[id]=Math.max(S.done[id]||0,score);
+ if(score>=.7&&!was){
+  const g=GIFTS[S.gifts.length%GIFTS.length];
+  S.gifts.push({g:g[0],n:g[1],ex:EX[id].title});
+  save();
+  const st=ST.find(s=>$('#'+s[0]).dataset.ex.split(' ').includes(id));
+  const all=$('#'+st[0]).dataset.ex.split(' ').every(passed);
+  showModal(all?'Станцію пройдено!':'Молодець!',`${detail} Святий Миколай дарує тобі: ${g[1].toLowerCase()}!`+(all?' А ще станція засяяла золотою зіркою.':''),g[0]);
+ }else if(score<.7){
+  save();
+  showModal('Майже вийшло!',`${detail} Перечитай правило й спробуй ще раз — подарунок чекає на тебе!`,'g5');
+ }else{save();}
+ renderBag();renderMap();
+}
+
+/* ---------- РУШІЙ ВПРАВ ---------- */
+function shell(id){
+ const x=EX[id],el=document.createElement('div');
+ el.className='card ex';el.id='ex-'+id;el.dataset.n=(document.querySelector('[data-ex~="'+id+'"]').dataset.ex.split(' ').indexOf(id)+1);
+ el.innerHTML=`<div class="exh"><div><span class="kind">Вправа ${el.dataset.n||''} · ${x.k}</span><h3>${x.title}</h3></div><span class="got"><svg viewBox="0 0 100 100"><use href="#g0"/></svg><span></span></span></div>${x.intro?`<p class="intro">${x.intro}</p>`:''}<div class="body"></div><div class="foot"><span class="score"></span><button class="btn alt again">Почати знову</button></div>`;
+ el.querySelector('.again').addEventListener('click',()=>build(id,el));
+ return el;
+}
+function setGot(el,id){const g=el.querySelector('.got');g.classList.toggle('yes',passed(id));g.querySelector('span').textContent=passed(id)?'Подарунок отримано':'Подарунок чекає'}
+
+function build(id,el){
+ const x=EX[id],body=el.querySelector('.body'),sc=el.querySelector('.score');
+ setGot(el,id);body.innerHTML='';sc.textContent='';
+ const st={n:0,ok:0,total:0};
+ const tick=()=>{sc.textContent=`Виконано: ${st.n} з ${st.total} · з першої спроби: ${st.ok}`;if(st.n===st.total){const s=st.ok/st.total;sc.textContent=`Результат: ${st.ok} з ${st.total} (${Math.round(s*100)}%)`;finish(id,s,`Правильно з першої спроби: ${st.ok} з ${st.total}.`);setGot(el,id)}};
+ if(x.t==='mcq'){
+  st.total=x.items.length;
+  body.innerHTML=x.items.map((it,i)=>{
+   const opts=x.opts?x.opts.map((o,j)=>[o,j]):it[1].map((o,j)=>[o,j]);
+   const list=x.opts?opts:shuf(opts);
+   return `<div class="q" data-i="${i}"><p>${i+1}. ${it[0]}</p><div class="opts">${list.map(o=>`<button class="op" data-j="${o[1]}">${o[0]}</button>`).join('')}</div><p class="fb"></p></div>`}).join('');
+  body.querySelectorAll('.q').forEach(q=>{
+   const it=x.items[+q.dataset.i],a=x.opts?it[1]:it[2],ex=x.opts?it[2]:it[3];let miss=false;
+   q.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b||b.disabled)return;
+    const fb=q.querySelector('.fb');
+    if(+b.dataset.j===a){b.classList.add('ok');q.querySelectorAll('.op').forEach(o=>o.disabled=true);fb.className='fb ok';fb.textContent='Так! '+ex;st.n++;if(!miss)st.ok++;tick()}
+    else{b.classList.add('no');b.disabled=true;miss=true;fb.className='fb no';fb.textContent='Ні, спробуй ще.'}});
+  });
+ }
+ else if(x.t==='sort'){
+  st.total=x.items.length;
+  body.innerHTML=`<div class="pool">${shuf(x.items.map((w,i)=>[w,i])).map(([w,i])=>`<button class="chip" data-i="${i}" aria-pressed="false">${w[0]}</button>`).join('')}</div><div class="bins">${x.bins.map((b,j)=>`<button class="bin" data-j="${j}"><b>${b}</b><span class="in"></span></button>`).join('')}</div><p class="fb">Спершу вибери слово.</p>`;
+  let sel=null;const miss=new Set(),fb=body.querySelector('.fb');
+  body.querySelector('.pool').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;body.querySelectorAll('.chip[aria-pressed=true]').forEach(o=>o.setAttribute('aria-pressed','false'));sel=c;c.setAttribute('aria-pressed','true');body.querySelectorAll('.bin').forEach(b=>b.classList.add('hot'));fb.className='fb';fb.textContent=`Куди покласти «${c.textContent}»?`});
+  body.querySelectorAll('.bin').forEach(b=>b.addEventListener('click',()=>{
+   if(!sel){fb.className='fb no';fb.textContent='Спершу вибери слово.';return}
+   const i=+sel.dataset.i,right=x.items[i][1];
+   if(+b.dataset.j===right){const t=document.createElement('span');t.className='chip ok';t.textContent=sel.textContent;b.querySelector('.in').append(t);sel.remove();sel=null;body.querySelectorAll('.bin').forEach(o=>o.classList.remove('hot'));fb.className='fb ok';fb.textContent=`Правильно! «${t.textContent}» → ${x.bins[right]}`+(x.why?`: ${x.why[right]}.`:'.');st.n++;if(!miss.has(i))st.ok++;tick()}
+   else{miss.add(i);sel.classList.remove('shake');void sel.offsetWidth;sel.classList.add('shake');fb.className='fb no';fb.textContent=`Ні, «${sel.textContent}» — не сюди. Подумай ще!`}
+  }));
+ }
+ else if(x.t==='input'){
+  st.total=x.items.length;
+  body.innerHTML=x.items.map((it,i)=>`<div class="row" data-i="${i}"><label for="in-${id}-${i}">${it[0]} <i>→ ${it[1]}</i></label><input id="in-${id}-${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Перевір</button><p class="fb"></p></div>`).join('');
+  body.querySelectorAll('.row').forEach(r=>{
+   const it=x.items[+r.dataset.i],inp=r.querySelector('input'),btn=r.querySelector('button'),fb=r.querySelector('.fb');let tries=0,done=false;
+   const check=()=>{if(done)return;const v=norm(inp.value);if(!v){fb.className='fb no';fb.textContent='Напиши слово.';return}
+    if(it[2].some(a=>norm(a)===v)){done=true;inp.classList.remove('no');inp.classList.add('ok');inp.readOnly=true;btn.disabled=true;fb.className='fb ok';fb.textContent='Чудово!';st.n++;if(!tries)st.ok++;tick()}
+    else{tries++;inp.classList.add('no');if(tries>=2){done=true;inp.readOnly=true;btn.disabled=true;fb.className='fb no';fb.textContent='Правильна відповідь: '+it[2][0];st.n++;tick()}else{fb.className='fb no';fb.textContent='Ще одна спроба! Перевір закінчення.'}}};
+   btn.addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  });
+ }
+ else if(x.t==='type'){
+  st.total=x.items.length;
+  body.innerHTML=x.items.map((it,i)=>{const [pre,post]=it[0].split('{}');return `<div class="trow" data-i="${i}"><div class="tp"><span class="nn">${i+1}.</span> ${pre}<input class="${x.w?'end':''}" aria-label="Відповідь ${i+1}" style="width:${x.w?x.w+'em':'11em'}" autocomplete="off" autocapitalize="off" spellcheck="false">${post||''}</div><button class="btn">Перевір</button><p class="fb"></p></div>`}).join('');
+  body.querySelectorAll('.trow').forEach(r=>{
+   const it=x.items[+r.dataset.i],inp=r.querySelector('input'),btn=r.querySelector('button'),fb=r.querySelector('.fb');let tries=0,done=false;
+   const check=()=>{if(done)return;const v=norm(inp.value);if(!v){fb.className='fb no';fb.textContent='Спершу надрукуй відповідь.';return}
+    if(it[1].some(a=>norm(a)===v)){done=true;inp.classList.remove('no');inp.classList.add('ok');inp.readOnly=true;btn.disabled=true;fb.className='fb ok';fb.textContent='Правильно! '+it[2];st.n++;if(!tries)st.ok++;tick()}
+    else{tries++;inp.classList.add('no');if(tries>=2){done=true;inp.readOnly=true;btn.disabled=true;fb.className='fb no';fb.textContent=`Правильна відповідь: ${it[1][0]}. ${it[2]}`;st.n++;tick()}else{fb.className='fb no';fb.textContent='Не зовсім. Перечитай правило й спробуй ще раз!'}}};
+   btn.addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  });
+ }
+ else if(x.t==='match'){
+  st.total=x.pairs.length;
+  const L=shuf(x.pairs.map((p,i)=>[p[0],i])),R=shuf(x.pairs.map((p,i)=>[p[1],i]));
+  body.innerHTML=`<div class="mt"><div>${L.map(([t,i])=>`<button class="op l" data-i="${i}" aria-pressed="false">${t}</button>`).join('')}</div><div>${R.map(([t,i])=>`<button class="op r" data-i="${i}">${t}</button>`).join('')}</div></div><p class="fb">Вибери слово ліворуч.</p>`;
+  let sel=null;const miss=new Set(),fb=body.querySelector('.fb');
+  body.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b||b.disabled)return;
+   if(b.classList.contains('l')){body.querySelectorAll('.l').forEach(o=>{o.setAttribute('aria-pressed','false');o.style.borderColor=''});sel=b;b.style.borderColor='var(--red)';b.setAttribute('aria-pressed','true');fb.className='fb';fb.textContent='Тепер вибери пару праворуч.';return}
+   if(!sel){fb.className='fb no';fb.textContent='Спершу вибери слово ліворуч.';return}
+   const i=+sel.dataset.i;
+   if(+b.dataset.i===i){[sel,b].forEach(o=>{o.classList.add('ok');o.disabled=true;o.style.borderColor=''});sel=null;fb.className='fb ok';fb.textContent='Пара знайдена!';st.n++;if(!miss.has(i))st.ok++;tick()}
+   else{miss.add(i);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fb.className='fb no';fb.textContent='Не та пара. Спробуй ще!'}});
+ }
+ else if(x.t==='blitz'){
+  el.querySelector('.again').hidden=true;
+  body.innerHTML=`<div class="blz"><div class="bar"><i style="width:100%"></i></div><div class="word">Готовий?</div><div class="opts"><button class="btn go">Старт!</button></div><div class="stat"><span class="t">60 с</span><span class="g">Правильно: 0</span><span class="b">Помилок: 0</span></div><p class="fb"></p></div>`;
+  const best=S.done[id+'_best'];if(best)sc.textContent='Твій рекорд: '+best+' правильних';
+  body.querySelector('.go').addEventListener('click',()=>{
+   let left=60,ok=0,bad=0,k=0,pool=shuf(x.pool);
+   const w=body.querySelector('.word'),ops=body.querySelector('.opts'),bar=body.querySelector('.bar i'),fb=body.querySelector('.fb');
+   ops.innerHTML=VID.map((v,j)=>`<button class="op" data-j="${j}">${v}</button>`).join('');
+   const show=()=>{if(k>=pool.length){pool=shuf(x.pool);k=0}w.textContent=pool[k][0]};
+   const upd=()=>{body.querySelector('.t').textContent=left+' с';body.querySelector('.g').textContent='Правильно: '+ok;body.querySelector('.b').textContent='Помилок: '+bad;bar.style.width=(left/60*100)+'%'};
+   show();upd();
+   const on=e=>{const b=e.target.closest('.op');if(!b)return;const it=pool[k];
+    if(+b.dataset.j===it[1]){ok++;fb.className='fb ok';fb.textContent=`${it[0]} — ${VID[it[1]]} відміна ✓`}else{bad++;fb.className='fb no';fb.textContent=`${it[0]} — ${VID[it[1]]} відміна`}
+    k++;show();upd()};
+   ops.addEventListener('click',on);
+   const tm=setInterval(()=>{left--;upd();if(left<=0){clearInterval(tm);ops.removeEventListener('click',on);
+    ops.innerHTML='<button class="btn go2">Грати ще раз</button>';w.textContent=`${ok} правильних!`;
+    ops.querySelector('.go2').addEventListener('click',()=>build(id,el));
+    const tot=ok+bad,s=tot?ok/tot:0;S.done[id+'_best']=Math.max(best||0,ok);
+    sc.textContent=`Результат: ${ok} з ${tot} · рекорд: ${S.done[id+'_best']}`;
+    const sc2=ok>=12?s:Math.min(s,.69);finish(id,sc2,`Ти правильно визначив відміну ${ok} слів із ${tot}.`);setGot(el,id)}},1000);
+  });
+ }
+ if(x.t!=='blitz')tick();
+}
+
+/* ---------- СТАНЦІЇ ---------- */
+document.querySelectorAll('.st').forEach(sec=>{const box=sec.querySelector('.exs');sec.dataset.ex.split(' ').forEach(id=>{const el=shell(id);box.append(el);build(id,el)});
+ const i=ST.findIndex(s=>s[0]===sec.id),nx=ST[i+1];
+ if(nx){const d=document.createElement('div');d.className='next';d.innerHTML=`<a class="btn" href="#${nx[0]}" style="text-decoration:none">Далі: станція ${i+2} →</a>`;sec.append(d)}});
+const stops=$('#stops');
+function renderMap(){
+ const cur=(location.hash||'#s1').slice(1);
+ stops.innerHTML=ST.map(([id,ic,name],i)=>{const ids=$('#'+id).dataset.ex.split(' '),n=ids.filter(passed).length;
+  return `<a class="stop${n===ids.length?' done':''}" href="#${id}" aria-current="${cur===id}"><svg viewBox="0 0 100 120"><use href="#${ic}"/></svg><span><b>${i+1}. ${name}</b><small>${n} з ${ids.length} вправ</small></span><svg class="star" viewBox="0 0 100 100"><use href="#g5"/></svg></a>`}).join('')+`<a class="bagbtn" href="#bag"><svg viewBox="0 0 100 100"><use href="#g0"/></svg>Мішок: ${S.gifts.length}</a>`;
+}
+function route(){
+ const h=(location.hash||'#s1').slice(1);
+ if(h==='bag'){renderMap();return}
+ const id=ST.some(s=>s[0]===h)?h:'s1';
+ document.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',s.id===id));
+ renderMap();
+ const a=stops.querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+ if(location.hash&&h!=='bag')$('#'+id).scrollIntoView({block:'start'});
+}
+function renderBag(){
+ $('#shelf').innerHTML=S.gifts.map(g=>`<div class="gift"><svg viewBox="0 0 100 100"><use href="#${g.g}"/></svg>${g.n}<br><small style="color:var(--muted)">${g.ex}</small></div>`).join('');
+ $('#bagnote').textContent=S.gifts.length?`У мішку ${S.gifts.length} з ${Object.keys(EX).length} подарунків.`:'Тут з’являтимуться подарунки, які ти заробиш на станціях.';
+}
+$('#reset').addEventListener('click',()=>{const b=$('#reset');if(b.dataset.c){S={done:{},gifts:[]};save();location.hash='#s1';location.reload()}else{b.dataset.c=1;b.textContent='Точно? Усі подарунки зникнуть. Натисни ще раз'}});
+addEventListener('hashchange',route);
+route();renderBag();
+
+/* ---------- СНІГ ---------- */
+const cv=$('#snow'),cx=cv.getContext('2d');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let W,H,fl=[];
+ const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;fl=Array.from({length:Math.min(90,Math.round(W/14))},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,d:Math.random()*6}))};
+ size();addEventListener('resize',size);
+ const step=t=>{cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';for(const f of fl){f.y+=f.s;f.x+=Math.sin(t/1200+f.d)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+}
+</script>
+</body>
+</html>
